@@ -577,7 +577,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
             <p class="req-note"><span class="req">*</span> 為必填</p>
             <label for="fName"><span>姓名<span class="req" aria-hidden="true">*</span></span><input id="fName" name="name" maxlength="30" autocomplete="name" required></label>
             <label for="fPhone"><span>手機號碼<span class="req" aria-hidden="true">*</span></span><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx" required></label>
-            <label for="fEmail"><span>Email<span class="req" aria-hidden="true">*</span></span><input id="fEmail" name="email" maxlength="100" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+            <label for="fEmail"><span>Email（訂購確認信會寄到這裡）<span class="req" aria-hidden="true">*</span></span><input id="fEmail" name="email" maxlength="100" type="email" autocomplete="email" placeholder="name@example.com" required></label>
             <label for="fShip">取貨方式
               <select id="fShip" name="ship">
                 <option value="pickup">校內面交（免運費）</option>
@@ -814,6 +814,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
         if(typeof res.total === 'number'){
           rows.forEach(function(r){ if(r[0] === '總計') r[1] = money(res.total) + (t.ship ? '（含運費 ' + money(t.ship) + '）' : ''); });
         }
+        rows.push(['確認信', res.emailSent ? '已寄到 ' + payload.email + '（沒收到請看垃圾郵件匣）' : '這次沒有寄出，我們會另外聯絡你']);
         showDone(rows);
       })
       .catch(function(x){ err.textContent = '送出失敗：' + (x && x.message ? x.message : '請檢查網路後再試一次'); })
