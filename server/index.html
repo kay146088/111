@@ -580,10 +580,11 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
             <label for="fEmail"><span>Email（訂購確認信會寄到這裡）<span class="req" aria-hidden="true">*</span></span><input id="fEmail" name="email" maxlength="100" type="email" autocomplete="email" placeholder="name@example.com" required></label>
             <label for="fShip">取貨方式
               <select id="fShip" name="ship">
-                <option value="pickup">校內面交（免運費）</option>
+                <option value="pickup">高雄高商校內面交（免運費）</option>
                 <option value="post">郵寄（運費 NT$ 60）</option>
               </select>
             </label>
+            <p class="fine" id="pickupNote">校內面交僅限<strong>高雄高商</strong>師生，時間地點會另外跟你約。不在高雄高商請選「郵寄」。</p>
             <label for="fAddr" id="addrWrap" hidden><span>收件地址<span class="req" aria-hidden="true">*</span></span><input id="fAddr" name="addr" aria-required="true" maxlength="120" autocomplete="street-address"></label>
             <label for="fNote">備註（選填）<textarea id="fNote" name="note" maxlength="200"></textarea></label>
             <div class="hp" aria-hidden="true"><label for="fWebsite">網站<input id="fWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -737,6 +738,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
   var shipSel = document.getElementById('fShip'), addrWrap = document.getElementById('addrWrap');
   shipSel.addEventListener('change', function(){
     addrWrap.hidden = shipSel.value !== 'post';
+    document.getElementById('pickupNote').hidden = shipSel.value !== 'pickup';
     if(addrWrap.hidden){ var a = document.getElementById('fAddr'); a.value = ''; a.classList.remove('field-bad'); }
     renderCart();
   });
@@ -782,7 +784,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
     var d = new Date(), pad = function(n){ return String(n).padStart(2,'0'); };
     var no = 'PA' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + String(Math.floor(Math.random()*9000)+1000);
     var rows = [['訂單編號', no], ['訂購人', f.name.value.trim()], ['手機', f.phone.value.trim()], ['Email', f.email.value.trim()],
-      ['取貨方式', f.ship.value === 'post' ? '郵寄：' + f.addr.value.trim() : '校內面交'],
+      ['取貨方式', f.ship.value === 'post' ? '郵寄：' + f.addr.value.trim() : '高雄高商校內面交'],
       ['商品', t.lines.map(function(l){ return l.n + ' × ' + l.q; }).join('、')],
       ['總計', money(t.grand) + (t.ship ? '（含運費 ' + money(t.ship) + '）' : '')]];
     if(f.note.value.trim()) rows.push(['備註', f.note.value.trim()]);
@@ -832,7 +834,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
   }
   document.getElementById('againBtn').addEventListener('click', function(){
     PRODUCTS.forEach(function(p){ qty[p.id] = 0; });
-    form.reset(); addrWrap.hidden = true; renderCart();
+    form.reset(); addrWrap.hidden = true; document.getElementById('pickupNote').hidden = false; renderCart();
     document.getElementById('done').classList.remove('show');
     document.getElementById('orderPane').style.display = '';
   });
