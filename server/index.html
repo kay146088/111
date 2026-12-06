@@ -200,6 +200,8 @@ td small{display:block;color:var(--muted)}
 form{display:grid;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 label{font-weight:700;font-size:.92rem;display:grid;gap:4px}
 [hidden]{display:none!important}
+.req{color:#B3261E;margin-left:2px}
+.req-note{font-size:.85rem;color:var(--muted);margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid #AEB8A4;border-radius:8px;background:#fff;color:var(--ink);width:100%}
 textarea{resize:vertical;min-height:64px}
@@ -572,16 +574,17 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
           <div class="sum total"><span>總計</span><span id="grand">NT$ 0</span></div>
 
           <form id="orderForm" novalidate>
-            <label for="fName">姓名<input id="fName" name="name" maxlength="30" autocomplete="name" required></label>
-            <label for="fPhone">手機號碼<input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx" required></label>
-            <label for="fEmail">Email<input id="fEmail" name="email" maxlength="100" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+            <p class="req-note"><span class="req">*</span> 為必填</p>
+            <label for="fName"><span>姓名<span class="req" aria-hidden="true">*</span></span><input id="fName" name="name" maxlength="30" autocomplete="name" required></label>
+            <label for="fPhone"><span>手機號碼<span class="req" aria-hidden="true">*</span></span><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx" required></label>
+            <label for="fEmail"><span>Email<span class="req" aria-hidden="true">*</span></span><input id="fEmail" name="email" maxlength="100" type="email" autocomplete="email" placeholder="name@example.com" required></label>
             <label for="fShip">取貨方式
               <select id="fShip" name="ship">
                 <option value="pickup">校內面交（免運費）</option>
                 <option value="post">郵寄（運費 NT$ 60）</option>
               </select>
             </label>
-            <label for="fAddr" id="addrWrap" hidden>收件地址<input id="fAddr" name="addr" maxlength="120" autocomplete="street-address"></label>
+            <label for="fAddr" id="addrWrap" hidden><span>收件地址<span class="req" aria-hidden="true">*</span></span><input id="fAddr" name="addr" aria-required="true" maxlength="120" autocomplete="street-address"></label>
             <label for="fNote">備註（選填）<textarea id="fNote" name="note" maxlength="200"></textarea></label>
             <div class="hp" aria-hidden="true"><label for="fWebsite">網站<input id="fWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
             <p class="err" id="formErr" role="alert"></p>
