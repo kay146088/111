@@ -153,7 +153,7 @@ header.nav{position:sticky;top:0;z-index:20;background:var(--leaf);box-shadow:0 
 
 /* 實驗結果 */
 .tablebox{overflow-x:auto;margin-top:28px}
-table{border-collapse:collapse;width:100%;min-width:560px;background:var(--sheet);border-radius:var(--radius);overflow:hidden}
+table{border-collapse:collapse;width:100%;min-width:680px;background:var(--sheet);border-radius:var(--radius);overflow:hidden}
 th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{background:var(--ink);color:var(--sheet);font-family:var(--font-display);font-size:1.05rem}
 tbody th{font-weight:700;white-space:nowrap}
@@ -164,7 +164,8 @@ td small{display:block;color:var(--muted)}
 .pill.mid{background:#FCE79A;color:#5C4300}
 .pill.lo{background:#EBD3CB;color:#7A3220}
 .note{margin-top:16px;color:var(--muted);font-size:.92rem;max-width:46em}
-.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.na{color:var(--muted)}
+.findings{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
 .findings .sheet p{font-size:.95rem;color:var(--muted)}
 
 /* 行銷 */
@@ -221,7 +222,8 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
 
 @media (max-width:860px){
   .hero .wrap,.player,.shop{grid-template-columns:1fr}
-  .cols,.findings{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .findings{grid-template-columns:repeat(2,1fr)}
   .stages,.fourp{grid-template-columns:repeat(2,1fr)}
   .goals{grid-template-columns:1fr}
   .checkout{position:static}
@@ -281,7 +283,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
     <div class="facts">
       <div class="fact sheet"><b>400～500 顆</b><span>受訪店家產季每日鳳梨銷售量，淡季約 100 顆</span></div>
       <div class="fact sheet"><b>5 個步驟</b><span>從果皮到再生紙：備料、煮製、打漿、抄紙、乾燥</span></div>
-      <div class="fact sheet"><b>3 種乾燥方式</b><span>吹風機、烤箱、自然日曬，比較時間、表面與韌性</span></div>
+      <div class="fact sheet"><b>4 種乾燥方式</b><span>吹風機、烤箱、自然日曬、果乾機，比較時間、表面與韌性</span></div>
     </div>
   </div>
 </section>
@@ -515,15 +517,16 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
 <section id="results">
   <div class="wrap">
     <p class="eyebrow">實驗結果</p>
-    <h2>三種乾燥方式，哪一種最適合？</h2>
-    <p class="lead">我們用吹風機、烤箱與自然日曬乾燥同一批紙漿做的紙，比較乾燥時間、表面光滑度與韌性。</p>
+    <h2>四種乾燥方式，哪一種最適合？</h2>
+    <p class="lead">我們用吹風機、烤箱、自然日曬與果乾機乾燥紙漿做的紙，比較乾燥時間、表面光滑度、平整度與韌性。</p>
     <div class="tablebox">
       <table>
-        <thead><tr><th scope="col">比較項目</th><th scope="col">A 組 吹風機</th><th scope="col">B 組 烤箱</th><th scope="col">C 組 自然日曬</th></tr></thead>
+        <thead><tr><th scope="col">比較項目</th><th scope="col">A 組 吹風機</th><th scope="col">B 組 烤箱</th><th scope="col">C 組 自然日曬</th><th scope="col">D 組 果乾機</th></tr></thead>
         <tbody>
-          <tr><th scope="row">乾燥時間</th><td>1 小時 13 分鐘<small>中等熱風</small></td><td>1 小時<small>190 度，只烤上層</small></td><td>1 天 13 小時<small>期間無下雨</small></td></tr>
-          <tr><th scope="row">表面光滑度</th><td><span class="pill lo">最粗糙</span></td><td><span class="pill hi">最光滑</span></td><td><span class="pill mid">較光滑</span></td></tr>
-          <tr><th scope="row">韌性</th><td><span class="pill mid">中等</span></td><td><span class="pill lo">最小</span></td><td><span class="pill hi">最大</span></td></tr>
+          <tr><th scope="row">乾燥時間</th><td>1 小時 13 分鐘<small>中等熱風</small></td><td>1 小時<small>190 度，只烤上層</small></td><td>1 天 13 小時<small>期間無下雨</small></td><td>4 小時<small>45 度</small></td></tr>
+          <tr><th scope="row">表面光滑度</th><td><span class="pill lo">最粗糙</span></td><td><span class="pill hi">最光滑</span></td><td><span class="pill mid">較光滑</span></td><td><span class="na" title="尚未記錄">—</span></td></tr>
+          <tr><th scope="row">平整度</th><td><span class="na" title="尚未記錄">—</span></td><td><span class="pill mid">不如果乾機</span></td><td><span class="na" title="尚未記錄">—</span></td><td><span class="pill hi">比烤箱平整</span></td></tr>
+          <tr><th scope="row">韌性</th><td><span class="pill mid">中等</span></td><td><span class="pill lo">最小</span></td><td><span class="pill hi">最大</span></td><td><span class="na" title="尚未記錄">—</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -531,8 +534,9 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
       <div class="sheet"><h3>吹風機</h3><p>乾燥速度較快，但紙張表面較粗糙，表面仍有改善空間。</p></div>
       <div class="sheet"><h3>烤箱</h3><p>乾燥後的紙張表面最光滑，但韌性表現較差。</p></div>
       <div class="sheet"><h3>自然日曬</h3><p>紙張韌性表現最好，但乾燥時間最長。</p></div>
+      <div class="sheet"><h3>果乾機</h3><p>以 45 度烘乾 4 小時，雖然用時較長，但紙張比烤箱平整。</p></div>
     </div>
-    <p class="note">韌性目前以觀察方式判斷，尚缺乏量化測試，以上屬於初步實驗觀察。後續會調整果皮與回收紙漿的比例，並增加強度、吸水性及耐用性測試。</p>
+    <p class="note">表中「—」代表該組尚未記錄這一項。韌性目前以觀察方式判斷，尚缺乏量化測試，以上屬於初步實驗觀察。後續會調整果皮與回收紙漿的比例，並增加強度、吸水性及耐用性測試。</p>
   </div>
 </section>
 
