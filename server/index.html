@@ -98,8 +98,10 @@ header.nav{position:sticky;top:0;z-index:20;background:var(--leaf);box-shadow:0 
 #process{background:var(--ink);color:var(--sheet)}
 #process .eyebrow{color:var(--gold)}
 #process .lead{color:#C3CFC2}
+#process h2{color:var(--sheet)}
 .player{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:28px;align-items:stretch}
-.stage{background:var(--yellow-light);border-radius:var(--radius);overflow:hidden;position:relative}
+.stage{background:var(--yellow-light);border-radius:var(--radius);overflow:hidden;position:relative;display:flex;align-items:center}
+.stage svg{flex:1}
 .stage svg{display:block;width:100%;height:auto}
 .scene{opacity:0;visibility:hidden;transition:opacity .5s}
 .scene.on{opacity:1;visibility:visible}
@@ -150,6 +152,43 @@ header.nav{position:sticky;top:0;z-index:20;background:var(--leaf);box-shadow:0 
 .scene:not(.on) *{animation-play-state:paused}
 .paused .scene *{animation-play-state:paused}
 .stage text{font-family:var(--font-body);fill:#1B4D2B}
+/* 製作過程小遊戲 */
+.stage svg [id]{transition:opacity .4s}
+.off{opacity:0;pointer-events:none}
+.hit{cursor:pointer;outline:none}
+.hit.used{pointer-events:none}
+.hit.target{animation:glow 1.4s ease-in-out infinite}
+.hit:focus-visible{filter:drop-shadow(0 0 6px #F5C518) drop-shadow(0 0 2px #1B4D2B)}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(245,197,24,0))}50%{filter:drop-shadow(0 0 7px rgba(224,168,0,1))}}
+@keyframes point{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.a-point{animation:point 1s ease-in-out infinite}
+#s1-box{transition:transform .5s;transform-box:fill-box;transform-origin:0% 100%}
+#s1-box.tilt{transform:rotate(-28deg) translate(-30px,-20px)}
+@keyframes pourOnce{0%{transform:rotate(0)}35%,70%{transform:rotate(55deg)}100%{transform:rotate(0)}}
+#s3-cupbody{transform-box:fill-box;transform-origin:100% 100%}
+#s3-cupbody.pouring{animation:pourOnce 1.3s ease-in-out}
+#s3-framebody{transition:transform .13s}
+#s3-framebody.shakeL{transform:translateX(-12px)}
+#s3-framebody.shakeR{transform:translateX(12px)}
+@keyframes pressOnce{0%,100%{transform:translateY(0)}50%{transform:translateY(20px)}}
+#s4-spongebody.pressing{animation:pressOnce .5s ease-in-out}
+.guide{background:#1B4D2B;border:2px solid var(--gold);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.guide.done{border-color:#A5D6A7}
+.info .guide-k{color:var(--gold);font-weight:700;font-size:.85rem;margin:0;letter-spacing:.06em}
+.guide.done .guide-k{color:#A5D6A7}
+.info .guide-t{color:#fff;font-size:1.05rem;font-weight:500;margin:0;line-height:1.6}
+.meter{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--gold)}
+.info .guide-c{margin:0;color:#CBD8CB;font-size:.88rem}
+.guide-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px}
+#actBtn{min-height:44px;touch-action:none;-webkit-user-select:none;user-select:none}
+#actBtn.holdable{box-shadow:0 0 0 3px rgba(245,197,24,.35)}
+.link-btn{background:none;border:0;color:#CBD8CB;text-decoration:underline;padding:10px 4px;font-size:.88rem;cursor:pointer}
+.link-btn:hover{color:#fff}
+.steps button[disabled]{opacity:.45;cursor:not-allowed}
+.steps button .tick{color:#A5D6A7}
+#s2-btn{touch-action:none}
+
 
 /* 實驗結果 */
 .tablebox{overflow-x:auto;margin-top:28px}
@@ -270,7 +309,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
       <p class="sub">鳳梨果皮纖維再生紙製程改良與創新產品開發</p>
       <p class="lead">我們把鳳梨店家削下來的果皮，和回收紙一起打成紙漿，做成帶有天然纖維紋理的再生紙，再製成杯墊與書籤。</p>
       <div class="actions">
-        <a class="btn" href="#process" data-go="process">看製作流程動畫</a>
+        <a class="btn" href="#process" data-go="process">玩製作過程小遊戲</a>
         <a class="btn ghost" href="#order" data-go="order">訂購產品</a>
       </div>
     </div>
@@ -326,189 +365,197 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
 
 <section id="process">
   <div class="wrap">
-    <p class="eyebrow">實驗流程動畫</p>
+    <p class="eyebrow">動手做做看</p>
     <h2>鳳梨果皮再生紙是這樣做出來的</h2>
-    <p class="lead">動畫會自動依序播放五個步驟，也可以直接點下方的步驟切換。右側小圖是我們實驗時拍的照片。</p>
+    <p class="lead">跟著右邊的提示，用滑鼠或手指點一點，親手做出一張鳳梨再生紙！每完成一步，就會解鎖我們實驗時拍的照片。</p>
 
     <div class="player" id="player">
       <div class="stage" id="stage">
-        <svg viewBox="0 0 600 340" role="img" aria-labelledby="sceneTitle">
-          <title id="sceneTitle">製作流程動畫</title>
+        <svg viewBox="0 0 600 340" aria-labelledby="sceneTitle" id="gameSvg">
+          <title id="sceneTitle">鳳梨再生紙製作小遊戲</title>
 
           <!-- 步驟一：原料準備 -->
           <g class="scene on" data-scene="0">
             <rect x="0" y="250" width="600" height="90" fill="#D9D3B4"/>
-            <!-- 水龍頭 -->
             <path d="M250 40h60v22h-22v28h-16V62h-22z" fill="#8FA39A"/>
             <rect x="262" y="90" width="20" height="8" rx="3" fill="#6F857C"/>
             <circle class="a-drip" cx="272" cy="104" r="5" fill="#9CC9D6"/>
             <circle class="a-drip d2" cx="266" cy="104" r="4" fill="#9CC9D6"/>
-            <circle class="a-drip d4" cx="278" cy="104" r="4" fill="#9CC9D6"/>
-            <!-- 水盆 -->
             <path d="M150 180h250l-24 84H174z" fill="#5E86A0"/>
             <path d="M158 190h234l-4 14H162z" fill="#9CC9D6"/>
-            <g class="a-bob"><path d="M190 186l34-8 8 20-34 8z" fill="#C98F1E"/><path d="M196 190l24-6M199 198l24-6" stroke="#8B6532" stroke-width="2"/></g>
-            <g class="a-bob d2"><path d="M256 182l36 4-4 20-36-4z" fill="#D9A21E"/><path d="M262 188l24 3M260 196l24 3" stroke="#8B6532" stroke-width="2"/></g>
-            <g class="a-bob d4"><path d="M318 180l34-6 6 20-34 6z" fill="#B8801A"/><path d="M324 184l24-4M326 192l24-4" stroke="#8B6532" stroke-width="2"/></g>
-            <!-- 回收紙 -->
-            <g>
+            <g id="s0-in0" class="off"><g class="a-bob"><path d="M190 186l34-8 8 20-34 8z" fill="#D9A21E"/><path d="M196 190l24-6M199 198l24-6" stroke="#8B6532" stroke-width="2"/></g></g>
+            <g id="s0-in1" class="off"><g class="a-bob d2"><path d="M256 182l36 4-4 20-36-4z" fill="#E3B13A"/><path d="M262 188l24 3M260 196l24 3" stroke="#8B6532" stroke-width="2"/></g></g>
+            <g id="s0-in2" class="off"><g class="a-bob d4"><path d="M318 180l34-6 6 20-34 6z" fill="#D29A1C"/><path d="M324 184l24-4M326 192l24-4" stroke="#8B6532" stroke-width="2"/></g></g>
+            <g class="hit" id="s0-p0" data-act="peel" data-i="0" tabindex="0" role="button" aria-label="清洗第 1 塊鳳梨果皮"><path d="M24 290l38-9 9 22-38 9z" fill="#A9852E"/><circle cx="40" cy="296" r="2.5" fill="#5C4A1E"/><circle cx="54" cy="301" r="2.5" fill="#5C4A1E"/></g>
+            <g class="hit" id="s0-p1" data-act="peel" data-i="1" tabindex="0" role="button" aria-label="清洗第 2 塊鳳梨果皮"><path d="M80 286l40 5-4 22-40-5z" fill="#9C7A2A"/><circle cx="92" cy="295" r="2.5" fill="#5C4A1E"/><circle cx="106" cy="302" r="2.5" fill="#5C4A1E"/></g>
+            <g class="hit" id="s0-p2" data-act="peel" data-i="2" tabindex="0" role="button" aria-label="清洗第 3 塊鳳梨果皮"><path d="M132 294l38-7 6 22-38 7z" fill="#A9852E"/><circle cx="146" cy="300" r="2.5" fill="#5C4A1E"/><circle cx="160" cy="305" r="2.5" fill="#5C4A1E"/></g>
+            <text x="98" y="334" text-anchor="middle" font-size="14">髒髒的鳳梨果皮</text>
+            <g class="hit" id="s0-paper" data-act="paper" tabindex="0" role="button" aria-label="準備回收紙張">
               <rect x="444" y="212" width="110" height="12" fill="#EDEDE6" stroke="#B9B9AC"/>
               <rect x="440" y="224" width="110" height="12" fill="#F7F7F0" stroke="#B9B9AC"/>
               <rect x="446" y="236" width="110" height="14" fill="#E6E6DC" stroke="#B9B9AC"/>
-              <text x="499" y="204" text-anchor="middle" font-size="15">回收紙張</text>
             </g>
-            <text x="92" y="236" text-anchor="middle" font-size="15">清洗果皮</text>
-            <path d="M118 226l28-14" stroke="#1D3226" stroke-width="1.5"/>
+            <text x="499" y="202" text-anchor="middle" font-size="15">回收紙張</text>
+            <g id="s0-ok" class="off"><circle cx="562" cy="214" r="13" fill="#2E7D32"/><path d="M555 214l5 5 9-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
           </g>
 
           <!-- 步驟二：果皮煮製 -->
           <g class="scene" data-scene="1">
             <rect x="0" y="270" width="600" height="70" fill="#D9D3B4"/>
-            <rect x="190" y="252" width="220" height="20" rx="4" fill="#4A4F4B"/>
-            <g fill="#F08A24">
-              <path class="a-flame" d="M230 252c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
-              <path class="a-flame d1" d="M270 252c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
-              <path class="a-flame d2" d="M310 252c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
-              <path class="a-flame d3" d="M350 252c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
+            <rect x="190" y="246" width="220" height="26" rx="4" fill="#4A4F4B"/>
+            <g id="s1-fire" class="off" fill="#F08A24">
+              <path class="a-flame" d="M230 246c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
+              <path class="a-flame d1" d="M270 246c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
+              <path class="a-flame d2" d="M310 246c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
+              <path class="a-flame d3" d="M350 246c-8-12 4-16 0-28 12 8 14 18 8 28z"/>
             </g>
-            <!-- 鍋子 -->
-            <rect x="160" y="150" width="30" height="12" rx="6" fill="#7C8A86"/>
-            <rect x="410" y="150" width="30" height="12" rx="6" fill="#7C8A86"/>
-            <path d="M186 130h228v70q0 24-24 24H210q-24 0-24-24z" fill="#9AA8A4"/>
-            <path d="M194 138h212v14H194z" fill="#6B4A1E"/>
-            <path d="M210 140l22 8M250 150l24-8M300 140l22 8M350 150l24-8" stroke="#D9A21E" stroke-width="6" stroke-linecap="round"/>
-            <g fill="#F4F1DF" opacity=".9">
-              <circle class="a-rise" cx="230" cy="140" r="6"/>
-              <circle class="a-rise d2" cx="280" cy="142" r="8"/>
-              <circle class="a-rise d1" cx="330" cy="140" r="5"/>
-              <circle class="a-rise d3" cx="376" cy="142" r="7"/>
+            <rect x="160" y="144" width="30" height="12" rx="6" fill="#7C8A86"/>
+            <rect x="410" y="144" width="30" height="12" rx="6" fill="#7C8A86"/>
+            <path d="M186 124h228v70q0 24-24 24H210q-24 0-24-24z" fill="#9AA8A4"/>
+            <path d="M194 132h212v14H194z" fill="#6B4A1E"/>
+            <path id="s1-peels" d="M210 134l22 8M250 144l24-8M300 134l22 8M350 144l24-8" stroke="#D9A21E" stroke-width="6" stroke-linecap="round"/>
+            <g id="s1-specks" class="off" fill="#FFFFFF"><circle cx="226" cy="138" r="2"/><circle cx="262" cy="136" r="2"/><circle cx="290" cy="141" r="2"/><circle cx="336" cy="137" r="2"/><circle cx="372" cy="140" r="2"/><circle cx="392" cy="135" r="2"/></g>
+            <g id="s1-boil" class="off">
+              <g fill="#F4F1DF" opacity=".9">
+                <circle class="a-rise" cx="230" cy="134" r="6"/><circle class="a-rise d2" cx="280" cy="136" r="8"/>
+                <circle class="a-rise d1" cx="330" cy="134" r="5"/><circle class="a-rise d3" cx="376" cy="136" r="7"/>
+              </g>
+              <g fill="none" stroke="#A9B4AE" stroke-width="5" stroke-linecap="round">
+                <path class="a-steam" d="M250 104q-10-12 0-24t0-24"/><path class="a-steam d2" d="M300 102q-10-12 0-24t0-24"/><path class="a-steam d4" d="M350 104q-10-12 0-24t0-24"/>
+              </g>
             </g>
-            <g fill="none" stroke="#A9B4AE" stroke-width="5" stroke-linecap="round">
-              <path class="a-steam" d="M250 110q-10-12 0-24t0-24"/>
-              <path class="a-steam d2" d="M300 108q-10-12 0-24t0-24"/>
-              <path class="a-steam d4" d="M350 110q-10-12 0-24t0-24"/>
+            <g class="hit" id="s1-knob" data-act="knob" tabindex="0" role="button" aria-label="打開爐火">
+              <circle cx="392" cy="259" r="11" fill="#C9CFCC"/>
+              <path id="s1-knobline" d="M392 259v-8" stroke="#4A4F4B" stroke-width="3" stroke-linecap="round"/>
             </g>
-            <!-- 小蘇打 -->
-            <g>
-              <rect x="470" y="190" width="64" height="80" rx="6" fill="#FBFBF5" stroke="#8B6532" stroke-width="2"/>
-              <rect x="470" y="208" width="64" height="26" fill="#F5C518"/>
-              <text x="502" y="226" text-anchor="middle" font-size="13" font-weight="700">小蘇打</text>
+            <text x="392" y="296" text-anchor="middle" font-size="14">爐火開關</text>
+            <g class="hit" id="s1-soda" data-act="soda" tabindex="0" role="button" aria-label="加入小蘇打">
+              <g id="s1-box">
+                <rect x="470" y="186" width="64" height="80" rx="6" fill="#FBFBF5" stroke="#8B6532" stroke-width="2"/>
+                <rect x="470" y="204" width="64" height="26" fill="#F5C518"/>
+                <text x="502" y="222" text-anchor="middle" font-size="13" font-weight="700">小蘇打</text>
+              </g>
             </g>
-            <text x="88" y="196" text-anchor="middle" font-size="15">加熱軟化</text>
-            <path d="M124 190h34" stroke="#1D3226" stroke-width="1.5"/>
           </g>
 
           <!-- 步驟三：紙漿製作 -->
           <g class="scene" data-scene="2">
-            <rect x="0" y="280" width="600" height="60" fill="#D9D3B4"/>
-            <g class="a-shake">
+            <rect x="0" y="282" width="600" height="58" fill="#D9D3B4"/>
+            <g id="s2-jar">
               <rect x="236" y="232" width="128" height="50" rx="10" fill="#EDEDE6" stroke="#9AA8A4" stroke-width="2"/>
-              <circle cx="300" cy="258" r="11" fill="#C24A2A"/>
               <rect x="246" y="60" width="108" height="14" rx="5" fill="#4A4F4B"/>
               <path d="M240 74h120l-16 158h-88z" fill="#DCEBEA" stroke="#9AA8A4" stroke-width="2"/>
-              <path d="M247 120h106l-11 108h-84z" fill="#A99A5E"/>
-              <g class="a-spin">
-                <ellipse cx="300" cy="174" rx="40" ry="34" fill="#B8A869"/>
-                <path d="M270 160q30-22 58 4" stroke="#F5C518" stroke-width="7" fill="none" stroke-linecap="round"/>
-                <path d="M330 190q-30 22-58-4" stroke="#F7F7F0" stroke-width="7" fill="none" stroke-linecap="round"/>
-                <rect x="284" y="150" width="14" height="10" fill="#F7F7F0"/>
-                <rect x="308" y="186" width="12" height="9" fill="#8B6532"/>
-              </g>
-              <path d="M360 100h34q10 0 10 10v60q0 10-10 10h-40" fill="none" stroke="#9AA8A4" stroke-width="8"/>
+              <g id="s2-cpeel" class="off" fill="#C98F1E"><rect x="262" y="196" width="18" height="10" rx="2"/><rect x="298" y="204" width="20" height="10" rx="2"/><rect x="322" y="190" width="16" height="10" rx="2"/><rect x="276" y="176" width="18" height="9" rx="2"/></g>
+              <g id="s2-cpaper" class="off" fill="#F7F7F0" stroke="#B9B9AC"><rect x="284" y="188" width="16" height="12"/><rect x="312" y="174" width="14" height="12"/><rect x="258" y="210" width="16" height="12"/></g>
+              <path id="s2-pulp" d="M250 140h100l-10 88h-80z" fill="#A99A5E" opacity="0"/>
+              <g id="s2-blade"><path d="M286 222h28M300 214v16" stroke="#6F857C" stroke-width="4" stroke-linecap="round"/></g>
             </g>
-            <text x="112" y="150" text-anchor="middle" font-size="15">煮軟的果皮</text>
-            <text x="112" y="172" text-anchor="middle" font-size="15">＋回收紙</text>
-            <path d="M160 160h78" stroke="#1D3226" stroke-width="1.5"/>
-            <text x="498" y="236" text-anchor="middle" font-size="15">打成紙漿</text>
+            <g class="hit" id="s2-btn" data-act="blend" tabindex="0" role="button" aria-label="按住果汁機開關打漿">
+              <circle cx="300" cy="258" r="13" fill="#C24A2A"/><circle cx="300" cy="258" r="5" fill="#F4F1DF"/>
+            </g>
+            <text x="300" y="306" text-anchor="middle" font-size="14">果汁機開關</text>
+            <g class="hit" id="s2-bowl" data-act="addpeel" tabindex="0" role="button" aria-label="把煮軟的果皮倒進果汁機">
+              <path d="M56 236h120q-6 40-60 40t-60-40z" fill="#F4F1DF" stroke="#8B6532" stroke-width="2"/>
+              <path id="s2-bowlfill" d="M72 238l18-8M100 236l20-6M128 238l18-8" stroke="#8B6532" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <text x="116" y="306" text-anchor="middle" font-size="14">煮軟的果皮</text>
+            <g class="hit" id="s2-scraps" data-act="addpaper" tabindex="0" role="button" aria-label="把撕碎的回收紙放進果汁機">
+              <g id="s2-scrapfill" fill="#F7F7F0" stroke="#B9B9AC"><rect x="444" y="250" width="26" height="20" transform="rotate(-8 457 260)"/><rect x="478" y="244" width="24" height="22" transform="rotate(10 490 255)"/><rect x="508" y="252" width="26" height="20" transform="rotate(-4 521 262)"/></g>
+            </g>
+            <text x="490" y="306" text-anchor="middle" font-size="14">撕碎的回收紙</text>
           </g>
 
           <!-- 步驟四：抄紙成形 -->
           <g class="scene" data-scene="3">
             <rect x="0" y="290" width="600" height="50" fill="#D9D3B4"/>
-            <!-- 水槽 -->
             <path d="M110 220h380l-18 72H128z" fill="#5E86A0"/>
             <path d="M116 228h368l-3 12H119z" fill="#9CC9D6"/>
-            <!-- 抄紙框 -->
-            <rect x="150" y="150" width="300" height="26" fill="#C9933B" stroke="#8B6532" stroke-width="3"/>
-            <path d="M158 163h284" stroke="#F4F1DF" stroke-width="2" stroke-dasharray="3 5"/>
-            <rect class="a-spread" x="156" y="142" width="288" height="12" rx="5" fill="#A99A5E"/>
-            <g fill="#9CC9D6">
-              <circle class="a-drip" cx="190" cy="182" r="4"/>
-              <circle class="a-drip d1" cx="240" cy="182" r="4"/>
-              <circle class="a-drip d3" cx="300" cy="182" r="4"/>
-              <circle class="a-drip d2" cx="360" cy="182" r="4"/>
-              <circle class="a-drip d4" cx="410" cy="182" r="4"/>
+            <g class="hit" id="s3-frame" data-act="shake" tabindex="0" role="button" aria-label="左右搖抄紙框">
+              <g id="s3-framebody">
+                <rect x="150" y="150" width="300" height="26" fill="#C9933B" stroke="#8B6532" stroke-width="3"/>
+                <path d="M158 163h284" stroke="#F4F1DF" stroke-width="2" stroke-dasharray="3 5"/>
+                <rect id="s3-even" x="156" y="140" width="288" height="12" rx="5" fill="#A99A5E" opacity="0"/>
+                <g id="s3-lumps" class="off" fill="#A99A5E"><ellipse cx="200" cy="144" rx="30" ry="9"/><ellipse cx="300" cy="140" rx="22" ry="13"/><ellipse cx="392" cy="145" rx="36" ry="8"/></g>
+              </g>
             </g>
-            <!-- 倒紙漿的杯子 -->
-            <g class="a-pour">
-              <path d="M92 70h56l-8 62H100z" fill="#DCEBEA" stroke="#9AA8A4" stroke-width="2"/>
-              <path d="M97 96h46l-5 34h-36z" fill="#A99A5E"/>
+            <text x="300" y="206" text-anchor="middle" font-size="14" fill="#F4F1DF">抄紙框</text>
+            <g id="s3-drips" class="off" fill="#9CC9D6">
+              <circle class="a-drip" cx="190" cy="182" r="4"/><circle class="a-drip d1" cx="240" cy="182" r="4"/><circle class="a-drip d3" cx="300" cy="182" r="4"/><circle class="a-drip d2" cx="360" cy="182" r="4"/><circle class="a-drip d4" cx="410" cy="182" r="4"/>
             </g>
-            <text x="300" y="118" text-anchor="middle" font-size="15">紙漿均勻倒入抄紙框</text>
-            <text x="520" y="206" text-anchor="middle" font-size="15">濾水</text>
+            <g class="hit" id="s3-cup" data-act="pour" tabindex="0" role="button" aria-label="把紙漿倒進抄紙框">
+              <g id="s3-cupbody">
+                <path d="M62 60h56l-8 62H70z" fill="#DCEBEA" stroke="#9AA8A4" stroke-width="2"/>
+                <path id="s3-cupfill" d="M67 86h46l-5 34H72z" fill="#A99A5E"/>
+              </g>
+            </g>
+            <text x="90" y="146" text-anchor="middle" font-size="14">紙漿</text>
           </g>
 
           <!-- 步驟五：壓水與乾燥（果乾機） -->
           <g class="scene" data-scene="4">
             <rect x="0" y="270" width="600" height="70" fill="#D9D3B4"/>
-            <!-- 壓水海綿 -->
-            <g class="a-press">
-              <rect x="60" y="150" width="160" height="26" rx="8" fill="#E9C24B"/>
-              <rect x="120" y="124" width="40" height="28" rx="6" fill="#8B6532"/>
+            <g class="hit" id="s4-sponge" data-act="press" tabindex="0" role="button" aria-label="用海綿按壓濕紙">
+              <g id="s4-spongebody">
+                <rect x="60" y="150" width="160" height="26" rx="8" fill="#E9C24B"/>
+                <rect x="120" y="124" width="40" height="28" rx="6" fill="#8B6532"/>
+              </g>
             </g>
-            <!-- 濕紙 -->
-            <rect class="a-dry" x="40" y="200" width="200" height="20" rx="3" fill="#8E8358"/>
+            <g class="hit" id="s4-wetwrap" data-act="move" tabindex="0" role="button" aria-label="把濕紙放進果乾機">
+              <rect id="s4-wet" x="40" y="200" width="200" height="20" rx="3" fill="#6F6744"/>
+            </g>
             <rect x="28" y="220" width="224" height="12" fill="#C9933B"/>
-            <g fill="#9CC9D6">
-              <circle class="a-drip" cx="70" cy="236" r="4"/>
-              <circle class="a-drip d2" cx="140" cy="236" r="4"/>
-              <circle class="a-drip d4" cx="210" cy="236" r="4"/>
+            <g id="s4-drips" class="off" fill="#9CC9D6">
+              <circle class="a-drip" cx="70" cy="236" r="4"/><circle class="a-drip d2" cx="140" cy="236" r="4"/><circle class="a-drip d4" cx="210" cy="236" r="4"/>
             </g>
             <text x="140" y="104" text-anchor="middle" font-size="15">先壓水</text>
-            <!-- 箭頭 -->
             <path d="M266 190h52" stroke="#1B4D2B" stroke-width="3" stroke-linecap="round"/>
             <path d="M310 181l12 9-12 9" fill="none" stroke="#1B4D2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 果乾機 -->
-            <g>
-              <rect x="340" y="62" width="220" height="206" rx="14" fill="#DDE2DB" stroke="#8FA39A" stroke-width="2"/>
-              <rect x="352" y="70" width="196" height="12" rx="6" fill="#9AA8A4"/>
-              <path d="M372 76h20M402 76h20M432 76h20M462 76h20M492 76h20" stroke="#DDE2DB" stroke-width="3" stroke-linecap="round"/>
-              <rect x="358" y="92" width="184" height="140" rx="8" fill="#FFF6D6" stroke="#8FA39A" stroke-width="2"/>
-              <g stroke="#8B6532" stroke-width="4" stroke-linecap="round">
-                <path d="M366 124h168"/><path d="M366 156h168"/><path d="M366 188h168"/><path d="M366 220h168"/>
-              </g>
-              <rect class="a-dry" x="382" y="146" width="136" height="8" rx="2" fill="#8E8358"/>
-              <rect class="a-dry" x="382" y="178" width="136" height="8" rx="2" fill="#8E8358" style="animation-delay:1s"/>
-              <g fill="none" stroke="#F08A24" stroke-width="3" stroke-linecap="round" opacity=".75">
-                <path class="a-steam" d="M400 214q-6-8 0-16t0-16"/>
-                <path class="a-steam d2" d="M450 214q-6-8 0-16t0-16"/>
-                <path class="a-steam d4" d="M500 214q-6-8 0-16t0-16"/>
-              </g>
-              <circle cx="384" cy="251" r="10" fill="#4A4F4B"/>
-              <path d="M384 251l5-6" stroke="#F4F1DF" stroke-width="2" stroke-linecap="round"/>
-              <rect x="470" y="243" width="56" height="16" rx="4" fill="#1B4D2B"/>
-              <circle class="a-flame" cx="536" cy="251" r="4" fill="#F5C518"/>
-              <rect x="356" y="266" width="24" height="6" rx="2" fill="#8FA39A"/>
-              <rect x="520" y="266" width="24" height="6" rx="2" fill="#8FA39A"/>
+            <rect x="340" y="62" width="220" height="206" rx="14" fill="#DDE2DB" stroke="#8FA39A" stroke-width="2"/>
+            <rect x="352" y="70" width="196" height="12" rx="6" fill="#9AA8A4"/>
+            <rect x="358" y="92" width="184" height="140" rx="8" fill="#FFF6D6" stroke="#8FA39A" stroke-width="2"/>
+            <g stroke="#8B6532" stroke-width="4" stroke-linecap="round"><path d="M366 124h168"/><path d="M366 156h168"/><path d="M366 188h168"/><path d="M366 220h168"/></g>
+            <rect id="s4-tray" class="off" x="382" y="146" width="136" height="8" rx="2" fill="#6F6744"/>
+            <g id="s4-air" class="off" fill="none" stroke="#F08A24" stroke-width="3" stroke-linecap="round" opacity=".8">
+              <path class="a-steam" d="M400 214q-6-8 0-16t0-16"/><path class="a-steam d2" d="M450 214q-6-8 0-16t0-16"/><path class="a-steam d4" d="M500 214q-6-8 0-16t0-16"/>
             </g>
+            <g class="hit" id="s4-power" data-act="power" tabindex="0" role="button" aria-label="打開果乾機">
+              <circle cx="384" cy="251" r="12" fill="#4A4F4B"/>
+              <path id="s4-dial" d="M384 251l5-7" stroke="#F4F1DF" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <rect x="460" y="242" width="72" height="18" rx="4" fill="#1B4D2B"/>
+            <text id="s4-disp" x="496" y="255" text-anchor="middle" font-size="11" style="fill:#F5C518">OFF</text>
+            <circle id="s4-led" cx="542" cy="251" r="4" fill="#8FA39A"/>
             <text x="450" y="50" text-anchor="middle" font-size="15">再放進果乾機烘乾</text>
           </g>
+
+          <!-- 提示箭頭 -->
+          <g id="pointer" class="off" aria-hidden="true"><g class="a-point"><path d="M-13 -30h26l-13 20z" fill="#F5C518" stroke="#1B4D2B" stroke-width="2.5" stroke-linejoin="round"/></g></g>
         </svg>
       </div>
 
-      <div class="info" aria-live="polite">
-        <span class="num" id="stepNum">步驟一</span>
+      <div class="info">
+        <span class="num" id="stepNum">步驟一／共五步</span>
         <h3 id="stepTitle">原料準備</h3>
-        <p id="stepDesc">收集鳳梨果皮，清洗並去除多餘果肉及雜質，同時準備回收紙張。</p>
-        <figure>
+        <p id="stepDesc"></p>
+        <div class="guide" id="guide">
+          <p class="guide-k" id="guideK">現在要做</p>
+          <p class="guide-t" id="guideText" aria-live="polite"></p>
+          <div class="meter" id="meter" aria-hidden="true"><span id="meterBar"></span></div>
+          <p class="guide-c" id="guideCount"></p>
+          <div class="guide-acts">
+            <button class="ctl" id="actBtn" type="button"></button>
+            <button class="link-btn" id="skipBtn" type="button">略過這一步</button>
+          </div>
+        </div>
+        <figure id="stepFig" hidden>
           <img id="stepImg" src="img/step1.png" alt="實驗照片：原料準備" width="207" height="196">
-          <figcaption id="stepCap">實驗照片：從店家取得的鳳梨果皮</figcaption>
+          <figcaption id="stepCap"></figcaption>
         </figure>
       </div>
     </div>
 
     <div class="controls">
-      <button class="ctl" id="playBtn" type="button" aria-pressed="true">暫停</button>
+      <button class="ctl" id="restartBtn" type="button">重新開始</button>
       <div class="steps" id="stepBtns"></div>
     </div>
   </div>
@@ -653,57 +700,249 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
     }
   })();
 
-  /* 實驗流程動畫 */
-  var STEPS = [
-    {t:'原料準備', d:'收集鳳梨果皮，清洗並去除多餘果肉及雜質，同時準備回收紙張。', c:'實驗照片：從店家取得的鳳梨果皮'},
-    {t:'果皮煮製', d:'將鳳梨果皮切成小塊，加入適量水及小蘇打粉加熱，使果皮軟化。', c:'實驗照片：鍋中煮製的果皮'},
-    {t:'紙漿製作', d:'果皮徹底煮軟後，和回收紙張一起放進果汁機打成紙漿。', c:'實驗照片：果汁機裡的果皮與紙張'},
-    {t:'抄紙成形', d:'將紙漿均勻倒入抄紙框，控制紙漿分布並進行濾水。', c:'實驗照片：在抄紙框上整平紙漿'},
-    {t:'壓水與乾燥', d:'將成形的紙張壓水，再放進果乾機烘乾。', c:'實驗照片：乾燥後的鳳梨再生紙'}
-  ];
-  var NUM = ['一','二','三','四','五'], DUR = 6000;
-  var cur = 0, playing = !reduce, timer = null;
-  var scenes = document.querySelectorAll('.scene');
-  var btnBox = document.getElementById('stepBtns');
-  var playBtn = document.getElementById('playBtn');
-  var player = document.getElementById('player');
+  /* 製作過程小遊戲 */
+  (function(){
+    var svg = document.getElementById('gameSvg');
+    if(!svg) return;
+    var $ = function(id){ return document.getElementById(id); };
+    var on = function(id){ $(id).classList.remove('off'); };
+    var off = function(id){ $(id).classList.add('off'); };
+    var NUM = ['一','二','三','四','五'];
+    var mix = function(a, b, p){
+      var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), r = [16, 8, 0].map(function(s){
+        var u = (x >> s) & 255, v = (y >> s) & 255; return Math.round(u + (v - u) * p);
+      });
+      return '#' + r.map(function(n){ return ('0' + n.toString(16)).slice(-2); }).join('');
+    };
+    var once = function(el, cls, ms){ el.classList.remove(cls); void el.getBBox(); el.classList.add(cls); setTimeout(function(){ el.classList.remove(cls); }, ms); };
 
-  STEPS.forEach(function(st, i){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = '<b>步驟' + NUM[i] + '</b>' + st.t + '<span class="bar"></span>';
-    b.addEventListener('click', function(){ show(i); });
-    btnBox.appendChild(b);
-  });
-  var btns = btnBox.querySelectorAll('button');
+    var GAME = [
+      { t:'原料準備', d:'收集鳳梨果皮，清洗並去除多餘果肉及雜質，同時準備回收紙張。',
+        c:'實驗照片：從店家取得的鳳梨果皮', done:'果皮洗乾淨、回收紙也準備好了！',
+        reset:function(){ [0,1,2].forEach(function(i){ off('s0-in'+i); on('s0-p'+i); $('s0-p'+i).classList.remove('used'); }); off('s0-ok'); },
+        tasks:[
+          { act:'peel', need:3, unit:'塊果皮', btn:'清洗一塊果皮', target:function(){ return svg.querySelector('[data-act=peel]:not(.used)'); },
+            text:'點一下地上髒髒的鳳梨果皮，把它們放進水盆清洗。', run:function(el){
+              el = (el && !el.classList.contains('used')) ? el : svg.querySelector('[data-act=peel]:not(.used)');
+              if(!el) return false;
+              el.classList.add('used'); off(el.id); on('s0-in' + el.getAttribute('data-i'));
+            } },
+          { act:'paper', btn:'準備回收紙', target:'s0-paper', text:'果皮洗好了！再點右邊的回收紙張，把它準備好。', run:function(){ on('s0-ok'); } }
+        ] },
+      { t:'果皮煮製', d:'將鳳梨果皮切成小塊，加入適量水及小蘇打粉加熱，使果皮軟化。',
+        c:'實驗照片：鍋中煮製的果皮', done:'果皮煮軟了，用手指一捏就能撕開纖維！',
+        reset:function(){ off('s1-specks'); off('s1-fire'); off('s1-boil'); $('s1-box').classList.remove('tilt'); $('s1-knobline').setAttribute('d','M392 259v-8'); $('s1-peels').setAttribute('stroke','#D9A21E'); },
+        tasks:[
+          { act:'soda', btn:'加入小蘇打', target:'s1-soda', text:'點一下右邊的小蘇打，把它加進鍋子裡。', run:function(){ $('s1-box').classList.add('tilt'); on('s1-specks'); } },
+          { act:'knob', btn:'打開爐火', target:'s1-knob', text:'點一下爐火開關，開始加熱。', run:function(){ on('s1-fire'); on('s1-boil'); $('s1-knobline').setAttribute('d','M392 259h8'); } },
+          { auto:3500, text:'小火慢煮中，果皮正在慢慢變軟…', tick:function(p){ $('s1-peels').setAttribute('stroke', mix('#D9A21E', '#8B6532', p)); } }
+        ] },
+      { t:'紙漿製作', d:'果皮徹底煮軟後，和回收紙張一起放進果汁機打成紙漿。',
+        c:'實驗照片：果汁機裡的果皮與紙張', done:'果皮和紙打成細細的紙漿了！',
+        reset:function(){ off('s2-cpeel'); off('s2-cpaper'); on('s2-bowlfill'); on('s2-scrapfill'); $('s2-pulp').setAttribute('opacity', 0); $('s2-cpeel').style.opacity = ''; $('s2-cpaper').style.opacity = ''; blendFx(false); },
+        tasks:[
+          { act:'addpeel', btn:'倒入果皮', target:'s2-bowl', text:'把左邊煮軟的果皮倒進果汁機。', run:function(){ off('s2-bowlfill'); on('s2-cpeel'); } },
+          { act:'addpaper', btn:'放入回收紙', target:'s2-scraps', text:'再把右邊撕碎的回收紙放進去。', run:function(){ off('s2-scrapfill'); on('s2-cpaper'); } },
+          { act:'blend', hold:true, btn:'按住打漿', target:'s2-btn', text:'按住果汁機的紅色開關打漿，直到進度條滿格。放開會暫停喔！',
+            tick:function(p){ $('s2-pulp').setAttribute('opacity', Math.min(1, p * 1.2)); $('s2-cpeel').style.opacity = String(1 - p); $('s2-cpaper').style.opacity = String(1 - p); } }
+        ] },
+      { t:'抄紙成形', d:'將紙漿均勻倒入抄紙框，控制紙漿分布並進行濾水。',
+        c:'實驗照片：在抄紙框上整平紙漿', done:'一張濕濕的紙成形了！',
+        reset:function(){ on('s3-cupfill'); off('s3-lumps'); off('s3-drips'); $('s3-lumps').style.opacity = ''; $('s3-even').setAttribute('opacity', 0); },
+        tasks:[
+          { act:'pour', btn:'倒入紙漿', target:'s3-cup', text:'點一下左上角的杯子，把紙漿倒進抄紙框。', run:function(){
+              once($('s3-cupbody'), 'pouring', 1300);
+              setTimeout(function(){ off('s3-cupfill'); on('s3-lumps'); }, 600);
+            } },
+          { act:'shake', need:4, unit:'次', btn:'左右搖一搖', target:'s3-frame', text:'紙漿堆成一坨一坨的！點抄紙框左右搖一搖，讓纖維鋪平均。', run:function(el, n){
+              once($('s3-framebody'), n % 2 ? 'shakeL' : 'shakeR', 260);
+              $('s3-lumps').style.opacity = String(1 - n / 4);
+              $('s3-even').setAttribute('opacity', n / 4);
+            } },
+          { auto:2500, text:'把抄紙框水平撈起，讓水慢慢滴乾…', start:function(){ on('s3-drips'); } }
+        ] },
+      { t:'壓水與乾燥', d:'將成形的紙張壓水，再放進果乾機烘乾。',
+        c:'實驗照片：乾燥後的鳳梨再生紙', done:'恭喜！你做出了一張鳳梨再生紙！',
+        reset:function(){ on('s4-wetwrap'); $('s4-wet').setAttribute('fill','#6F6744'); off('s4-tray'); $('s4-tray').setAttribute('fill','#6F6744'); off('s4-air'); off('s4-drips'); $('s4-disp').textContent = 'OFF'; $('s4-led').setAttribute('fill','#8FA39A'); $('s4-dial').setAttribute('d','M384 251l5-7'); },
+        tasks:[
+          { act:'press', need:3, unit:'次', btn:'按壓海綿', target:'s4-sponge', text:'點黃色海綿，在濕紙上按壓，把水吸出來。', run:function(el, n){
+              once($('s4-spongebody'), 'pressing', 500); on('s4-drips');
+              $('s4-wet').setAttribute('fill', mix('#6F6744', '#9A8F62', n / 3));
+              setTimeout(function(){ off('s4-drips'); }, 900);
+            } },
+          { act:'move', btn:'放進果乾機', target:'s4-wetwrap', text:'水吸得差不多了！點濕紙，把它放進果乾機的托盤。', run:function(){ off('s4-wetwrap'); $('s4-tray').setAttribute('fill', '#9A8F62'); on('s4-tray'); } },
+          { act:'power', btn:'打開果乾機', target:'s4-power', text:'點果乾機左下角的旋鈕開機，設定 45 度。', run:function(){ $('s4-dial').setAttribute('d','M384 251h8'); $('s4-led').setAttribute('fill','#F5C518'); $('s4-disp').textContent = '45°C 4h'; } },
+          { auto:4000, text:'果乾機以 45 度烘乾中（實際大約要 4 小時）…', start:function(){ on('s4-air'); },
+            tick:function(p){ $('s4-tray').setAttribute('fill', mix('#9A8F62', '#E2D7AB', p)); }, end:function(){ off('s4-air'); $('s4-disp').textContent = '完成'; } }
+        ] }
+    ];
 
-  function show(i){
-    cur = (i + STEPS.length) % STEPS.length;
-    scenes.forEach(function(s, k){ s.classList.toggle('on', k === cur); });
-    btns.forEach(function(b, k){
-      if(k === cur) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
-      var bar = b.querySelector('.bar'); bar.classList.remove('run');
-      if(k === cur && playing){ void bar.offsetWidth; bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('run'); }
+    var G = { step:0, task:0, n:0, p:0, done:[], max:0, token:0 };
+    var stepBox = $('stepBtns'), actBtn = $('actBtn'), pointer = $('pointer');
+
+    GAME.forEach(function(st, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<b>步驟' + NUM[i] + '<span class="tick"></span></b>' + st.t;
+      b.addEventListener('click', function(){ if(i <= G.max) go(i); });
+      stepBox.appendChild(b);
     });
-    var st = STEPS[cur];
-    document.getElementById('stepNum').textContent = '步驟' + NUM[cur] + '／共五步';
-    document.getElementById('stepTitle').textContent = st.t;
-    document.getElementById('stepDesc').textContent = st.d;
-    var img = document.getElementById('stepImg');
-    img.src = 'img/step' + (cur + 1) + '.png'; img.alt = '實驗照片：' + st.t;
-    document.getElementById('stepCap').textContent = st.c;
-    clearTimeout(timer);
-    if(playing) timer = setTimeout(function(){ show(cur + 1); }, DUR);
-  }
-  function setPlaying(p){
-    playing = p;
-    playBtn.textContent = p ? '暫停' : '播放';
-    playBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    player.classList.toggle('paused', !p);
-    show(cur);
-  }
-  playBtn.addEventListener('click', function(){ setPlaying(!playing); });
-  setPlaying(playing);
+    var stepBtns = stepBox.querySelectorAll('button');
+
+    function cur(){ return GAME[G.step].tasks[G.task]; }
+    function targetEl(t){ if(!t || !t.target) return null; return typeof t.target === 'function' ? t.target() : $(t.target); }
+
+    function go(i){
+      G.token++; stopHold();
+      G.step = i; G.task = 0; G.n = 0; G.p = 0;
+      svg.querySelectorAll('.scene').forEach(function(s, k){ s.classList.toggle('on', k === i); });
+      GAME[i].reset();
+      var st = GAME[i];
+      $('stepNum').textContent = '步驟' + NUM[i] + '／共五步';
+      $('stepTitle').textContent = st.t;
+      $('stepDesc').textContent = st.d;
+      $('stepFig').hidden = true;
+      $('stepImg').src = 'img/step' + (i + 1) + '.png';
+      $('stepImg').alt = '實驗照片：' + st.t;
+      $('stepCap').textContent = st.c;
+      startTask();
+    }
+
+    function startTask(){
+      var t = cur();
+      if(!t){ finish(); return; }
+      if(t.start) t.start();
+      if(t.auto) runAuto(t);
+      render();
+    }
+
+    function next(){ G.task++; G.n = 0; G.p = 0; startTask(); }
+
+    function render(){
+      var st = GAME[G.step], t = cur(), done = !t;
+      $('guide').classList.toggle('done', done);
+      $('guideK').textContent = done ? '完成！' : '現在要做';
+      $('guideText').textContent = done ? st.done : t.text;
+      var showMeter = !done && (t.hold || t.auto || (t.need > 1));
+      $('meter').hidden = !showMeter;
+      var pct = done ? 1 : (t.need > 1 ? G.n / t.need : G.p);
+      $('meterBar').style.width = Math.round(pct * 100) + '%';
+      $('guideCount').textContent = done ? '' : (t.need > 1 ? '已完成 ' + G.n + ' / ' + t.need + ' ' + t.unit : (t.hold || t.auto) ? Math.round(G.p * 100) + '%' : '');
+      $('guideCount').hidden = !$('guideCount').textContent;
+      if(done){
+        actBtn.hidden = false; actBtn.disabled = false;
+        actBtn.textContent = G.step < GAME.length - 1 ? '下一步：' + GAME[G.step + 1].t + ' →' : '再玩一次';
+      } else if(t.auto){
+        actBtn.hidden = true;
+      } else {
+        actBtn.hidden = false; actBtn.disabled = false; actBtn.textContent = t.btn;
+      }
+      $('skipBtn').hidden = done;
+      actBtn.classList.toggle('holdable', !done && !!t.hold);
+      // 提示目標
+      svg.querySelectorAll('.hit.target').forEach(function(e){ e.classList.remove('target'); });
+      var el = done ? null : targetEl(t);
+      if(el){
+        el.classList.add('target');
+        var b = el.getBBox();
+        pointer.setAttribute('transform', 'translate(' + (b.x + b.width / 2) + ',' + Math.max(34, b.y - 4) + ')');
+        pointer.classList.remove('off');
+      } else pointer.classList.add('off');
+      stepBtns.forEach(function(b, k){
+        if(k === G.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        b.disabled = k > G.max;
+        b.querySelector('.tick').textContent = G.done[k] ? ' ✓' : '';
+        b.setAttribute('aria-label', '步驟' + NUM[k] + ' ' + GAME[k].t + (G.done[k] ? '，已完成' : (k > G.max ? '，尚未解鎖' : '')));
+      });
+    }
+
+    function finish(){
+      G.done[G.step] = true;
+      G.max = Math.max(G.max, Math.min(G.step + 1, GAME.length - 1));
+      $('stepFig').hidden = false;
+      render();
+    }
+
+    function act(name, el){
+      var t = cur();
+      if(!t || t.act !== name || t.hold) return;
+      G.n++;
+      if(t.run && t.run(el, G.n) === false){ G.n--; return; }
+      if(G.n >= (t.need || 1)) next(); else render();
+    }
+
+    function runAuto(t){
+      var token = G.token, t0 = performance.now();
+      (function frame(now){
+        if(token !== G.token || cur() !== t) return;
+        G.p = Math.min(1, (now - t0) / t.auto);
+        if(t.tick) t.tick(G.p);
+        render();
+        if(G.p < 1) requestAnimationFrame(frame); else { if(t.end) t.end(); next(); }
+      })(t0);
+    }
+
+    // 按住型任務（打漿）
+    var holdTimer = null;
+    function blendFx(onOff){ $('s2-jar').classList.toggle('a-shake', onOff); $('s2-blade').classList.toggle('a-spin', onOff); }
+    function addHold(d){
+      var t = cur(); if(!t || !t.hold) return;
+      G.p = Math.min(1, G.p + d);
+      if(t.tick) t.tick(G.p);
+      if(G.p >= 1){ stopHold(); next(); } else render();
+    }
+    function startHold(e){
+      var t = cur(); if(!t || !t.hold) return;
+      if(e) e.preventDefault();
+      stopHold(); blendFx(true);
+      holdTimer = setInterval(function(){ addHold(0.025); }, 60);
+    }
+    function stopHold(){ if(holdTimer){ clearInterval(holdTimer); holdTimer = null; } if($('s2-jar')) blendFx(false); }
+
+    [actBtn, $('s2-btn')].forEach(function(el){
+      el.addEventListener('pointerdown', function(e){ if(cur() && cur().hold) startHold(e); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(ev){ el.addEventListener(ev, stopHold); });
+      el.addEventListener('contextmenu', function(e){ if(cur() && cur().hold) e.preventDefault(); });
+      el.addEventListener('keydown', function(e){
+        if((e.key === ' ' || e.key === 'Enter') && cur() && cur().hold){ e.preventDefault(); blendFx(true); addHold(0.05); }
+      });
+      el.addEventListener('keyup', function(e){ if(e.key === ' ' || e.key === 'Enter') stopHold(); });
+    });
+
+    actBtn.addEventListener('click', function(){
+      var t = cur();
+      if(!t){ if(G.step < GAME.length - 1) go(G.step + 1); else restart(); return; }
+      if(t.hold || t.auto) return;
+      act(t.act, null);
+    });
+
+    svg.querySelectorAll('.hit').forEach(function(el){
+      var name = el.getAttribute('data-act');
+      el.addEventListener('click', function(){ act(name, el); });
+      el.addEventListener('keydown', function(e){
+        if((e.key === 'Enter' || e.key === ' ') && !(cur() && cur().hold)){ e.preventDefault(); act(name, el); }
+      });
+    });
+
+    $('skipBtn').addEventListener('click', function(){
+      G.token++; stopHold();
+      var tasks = GAME[G.step].tasks;
+      for(var k = G.task; k < tasks.length; k++){
+        var t = tasks[k];
+        if(t.start) t.start();
+        if(t.run){ for(var n = 1; n <= (t.need || 1); n++) t.run(null, n); }
+        if(t.tick) t.tick(1);
+        if(t.end) t.end();
+      }
+      G.task = tasks.length;
+      finish();
+    });
+
+    function restart(){ G.done = []; G.max = 0; go(0); }
+    $('restartBtn').addEventListener('click', restart);
+
+    go(0);
+  })();
 
   /* 訂購 */
   var PRODUCTS = [
