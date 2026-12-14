@@ -446,49 +446,50 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
             <text x="520" y="206" text-anchor="middle" font-size="15">濾水</text>
           </g>
 
-          <!-- 步驟五：壓水與乾燥 -->
+          <!-- 步驟五：壓水與乾燥（果乾機） -->
           <g class="scene" data-scene="4">
             <rect x="0" y="270" width="600" height="70" fill="#D9D3B4"/>
-            <!-- 太陽 -->
-            <g>
-              <g class="a-spin" style="animation-duration:14s" stroke="#F5C518" stroke-width="6" stroke-linecap="round">
-                <path d="M500 22v16M500 102v16M452 70h16M532 70h16M466 36l11 11M523 93l11 11M534 36l-11 11M477 93l-11 11"/>
-                <circle cx="500" cy="70" r="6" fill="none" stroke="none"/>
-              </g>
-              <circle cx="500" cy="70" r="24" fill="#F5C518"/>
-            </g>
             <!-- 壓水海綿 -->
             <g class="a-press">
-              <rect x="210" y="150" width="180" height="26" rx="8" fill="#E9C24B"/>
-              <rect x="280" y="124" width="40" height="28" rx="6" fill="#8B6532"/>
+              <rect x="60" y="150" width="160" height="26" rx="8" fill="#E9C24B"/>
+              <rect x="120" y="124" width="40" height="28" rx="6" fill="#8B6532"/>
             </g>
-            <!-- 紙 -->
-            <rect class="a-dry" x="170" y="200" width="260" height="20" rx="3" fill="#8E8358"/>
-            <rect x="150" y="220" width="300" height="12" fill="#C9933B"/>
+            <!-- 濕紙 -->
+            <rect class="a-dry" x="40" y="200" width="200" height="20" rx="3" fill="#8E8358"/>
+            <rect x="28" y="220" width="224" height="12" fill="#C9933B"/>
             <g fill="#9CC9D6">
-              <circle class="a-drip" cx="200" cy="236" r="4"/>
-              <circle class="a-drip d2" cx="300" cy="236" r="4"/>
-              <circle class="a-drip d4" cx="400" cy="236" r="4"/>
+              <circle class="a-drip" cx="70" cy="236" r="4"/>
+              <circle class="a-drip d2" cx="140" cy="236" r="4"/>
+              <circle class="a-drip d4" cx="210" cy="236" r="4"/>
             </g>
-            <!-- 吹風機 -->
+            <text x="140" y="104" text-anchor="middle" font-size="15">先壓水</text>
+            <!-- 箭頭 -->
+            <path d="M266 190h52" stroke="#1B4D2B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M310 181l12 9-12 9" fill="none" stroke="#1B4D2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 果乾機 -->
             <g>
-              <path d="M40 180h70v40H40q-16 0-16-20t16-20z" fill="#5E86A0"/>
-              <rect x="56" y="216" width="22" height="46" rx="6" fill="#3E5F75"/>
-              <g stroke="#9AA8A4" stroke-width="4" stroke-linecap="round">
-                <path class="a-blow" d="M116 190h22"/>
-                <path class="a-blow d1" d="M116 200h22"/>
-                <path class="a-blow d2" d="M116 210h22"/>
+              <rect x="340" y="62" width="220" height="206" rx="14" fill="#DDE2DB" stroke="#8FA39A" stroke-width="2"/>
+              <rect x="352" y="70" width="196" height="12" rx="6" fill="#9AA8A4"/>
+              <path d="M372 76h20M402 76h20M432 76h20M462 76h20M492 76h20" stroke="#DDE2DB" stroke-width="3" stroke-linecap="round"/>
+              <rect x="358" y="92" width="184" height="140" rx="8" fill="#FFF6D6" stroke="#8FA39A" stroke-width="2"/>
+              <g stroke="#8B6532" stroke-width="4" stroke-linecap="round">
+                <path d="M366 124h168"/><path d="M366 156h168"/><path d="M366 188h168"/><path d="M366 220h168"/>
               </g>
+              <rect class="a-dry" x="382" y="146" width="136" height="8" rx="2" fill="#8E8358"/>
+              <rect class="a-dry" x="382" y="178" width="136" height="8" rx="2" fill="#8E8358" style="animation-delay:1s"/>
+              <g fill="none" stroke="#F08A24" stroke-width="3" stroke-linecap="round" opacity=".75">
+                <path class="a-steam" d="M400 214q-6-8 0-16t0-16"/>
+                <path class="a-steam d2" d="M450 214q-6-8 0-16t0-16"/>
+                <path class="a-steam d4" d="M500 214q-6-8 0-16t0-16"/>
+              </g>
+              <circle cx="384" cy="251" r="10" fill="#4A4F4B"/>
+              <path d="M384 251l5-6" stroke="#F4F1DF" stroke-width="2" stroke-linecap="round"/>
+              <rect x="470" y="243" width="56" height="16" rx="4" fill="#1B4D2B"/>
+              <circle class="a-flame" cx="536" cy="251" r="4" fill="#F5C518"/>
+              <rect x="356" y="266" width="24" height="6" rx="2" fill="#8FA39A"/>
+              <rect x="520" y="266" width="24" height="6" rx="2" fill="#8FA39A"/>
             </g>
-            <text x="70" y="160" text-anchor="middle" font-size="14">吹風機</text>
-            <text x="500" y="136" text-anchor="middle" font-size="14">自然日曬</text>
-            <g>
-              <rect x="470" y="186" width="96" height="70" rx="8" fill="#4A4F4B"/>
-              <rect x="480" y="196" width="60" height="50" rx="4" fill="#F08A24" opacity=".85"/>
-              <circle cx="553" cy="206" r="5" fill="#EDEDE6"/><circle cx="553" cy="226" r="5" fill="#EDEDE6"/>
-              <text x="518" y="176" text-anchor="middle" font-size="14">烤箱</text>
-            </g>
-            <text x="300" y="104" text-anchor="middle" font-size="15">先壓水，再乾燥</text>
+            <text x="450" y="50" text-anchor="middle" font-size="15">再放進果乾機烘乾</text>
           </g>
         </svg>
       </div>
@@ -654,7 +655,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
     {t:'果皮煮製', d:'將鳳梨果皮切成小塊，加入適量水及小蘇打粉加熱，使果皮軟化。', c:'實驗照片：鍋中煮製的果皮'},
     {t:'紙漿製作', d:'果皮徹底煮軟後，和回收紙張一起放進果汁機打成紙漿。', c:'實驗照片：果汁機裡的果皮與紙張'},
     {t:'抄紙成形', d:'將紙漿均勻倒入抄紙框，控制紙漿分布並進行濾水。', c:'實驗照片：在抄紙框上整平紙漿'},
-    {t:'壓水與乾燥', d:'將成形的紙張壓水，再用吹風機、烤箱或自然日曬等不同方式乾燥。', c:'實驗照片：乾燥後的鳳梨再生紙'}
+    {t:'壓水與乾燥', d:'將成形的紙張壓水，再放進果乾機烘乾。', c:'實驗照片：乾燥後的鳳梨再生紙'}
   ];
   var NUM = ['一','二','三','四','五'], DUR = 6000;
   var cur = 0, playing = !reduce, timer = null;
