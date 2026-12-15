@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碳足跡與 ESG 分析｜果皮變黃金</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>tailwind.config={theme:{extend:{colors:{forest:{50:'#E6F2E1',100:'#CFE3C8',500:'#2E7D32',600:'#256B2A',700:'#1B4D2B',800:'#143A20'},gold:{100:'#FFF6D6',400:'#F7D355',500:'#F5C518',600:'#8A6400'}}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{background:#FFFDF7;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"LXGW WenKai TC","Noto Serif TC",serif}
+.sitenav{position:sticky;top:0;z-index:30;background:#2E7D32;box-shadow:0 2px 10px rgba(27,77,43,.18)}
+.sitenav .in{max-width:72rem;margin:0 auto;padding:0 1rem;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.sitenav .brand{display:flex;align-items:center;gap:8px;color:#fff;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:1.25rem;text-decoration:none}
+.sitenav .brand svg{width:28px;height:28px}
+.sitenav nav{display:flex;gap:4px;flex-wrap:wrap}
+.sitenav nav a{padding:8px 12px;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:.95rem}
+.sitenav nav a:hover{background:rgba(255,255,255,.16)}
+.sitenav nav a[aria-current="page"]{background:rgba(255,255,255,.22)}
+.sitenav nav a.cta{background:#F5C518;color:#1B4D2B;font-weight:700}
+.sitenav nav a.cta:hover{background:#E0A800}
+.sitenav :focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(31,81,48,.12);padding:1.25rem}
+.lbl{display:block;font-size:.85rem;font-weight:600;color:#1f5130;margin-bottom:.25rem}
+.inp{width:100%;border:1px solid #cfd8cf;border-radius:8px;padding:.5rem .65rem;background:#fff;font-size:.95rem}
+.inp:focus{outline:2px solid #c9a227;outline-offset:1px}
+.seg{padding:.45rem 1.1rem;font-weight:600;border:1px solid #1f5130}
+.seg.on{background:#1f5130;color:#fff}.seg:not(.on){background:#fff;color:#1f5130}
+</style>
+</head>
+<body class="text-stone-800">
+<header class="sitenav">
+  <div class="in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l2 6 4-4-1 6 5-2-4 6H10L6 8l5 2-1-6 4 4z" fill="#A5D6A7"/><ellipse cx="16" cy="21" rx="8" ry="10" fill="#F5C518"/><path d="M10 16l12 10M22 16L10 26M9 21h14" stroke="#B88A00" stroke-width="1.2" fill="none"/></svg>
+      果皮變黃金
+    </a>
+    <nav aria-label="主選單">
+      <a href="index.html#about">研究動機</a>
+      <a href="index.html#flow">研究流程</a>
+      <a href="index.html#process">製作過程</a>
+      <a href="index.html#results">實驗結果</a>
+      <a href="index.html#market">行銷分析</a>
+      <a href="esg.html" aria-current="page">碳足跡分析</a>
+      <a class="cta" href="index.html#order">訂購</a>
+    </nav>
+  </div>
+</header>
+<div class="bg-forest-700 text-white">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-bold">鳳梨產品碳足跡與 ESG 永續分析平台</h1>
+      <p class="text-forest-100 text-sm mt-1">輸入出貨、運輸與廢棄物資料，立即取得碳足跡與 ESG 改善建議</p>
+    </div>
+    <details class="relative">
+      <summary class="cursor-pointer bg-gold-500 text-forest-800 font-semibold rounded-md px-2.5 py-1 text-xs select-none">進階 AI 設定（選填）</summary>
+      <div class="absolute right-0 mt-2 w-80 max-w-[90vw] bg-white text-stone-800 rounded-xl shadow-lg p-4 z-20 text-sm">
+        <p class="font-semibold text-forest-700">AI 運算順序（自動備援）</p>
+        <ol class="list-decimal pl-5 text-xs text-stone-600 mt-1 space-y-0.5"><li>Gemini（有填 Key 時優先使用）</li><li>免金鑰免費 AI（預設啟用）</li><li>本地端智慧特徵模型（永遠可用，不會報錯）</li></ol>
+        <label class="flex items-center gap-2 mt-3 text-xs cursor-pointer"><input id="freeOn" type="checkbox" class="w-4 h-4 accent-green-700" checked>啟用免金鑰免費 AI（Pollinations）</label>
+        <p class="text-xs text-stone-500 mt-1">啟用時，載具名稱、廢棄物處理方式與批次摘要數據（不含任何 Key）會傳送到第三方服務 text.pollinations.ai。不想傳送請取消勾選，系統會直接使用本地模型。</p>
+        <hr class="my-3">
+        <label class="lbl" for="gkey">Gemini API Key（選填）</label>
+        <input id="gkey" type="password" class="inp" placeholder="貼上自己的 Gemini API Key" autocomplete="off">
+        <div class="flex gap-2 mt-2">
+          <button id="gsave" class="bg-forest-700 text-white rounded-lg px-3 py-1.5 text-sm">儲存 Key</button>
+          <button id="gdel" class="border border-stone-300 rounded-lg px-3 py-1.5 text-sm">移除</button>
+        </div>
+        <p id="gstat" class="text-xs mt-2 text-stone-500"></p>
+        <p class="text-xs mt-1 text-stone-500">Key 只存在這個瀏覽器的 localStorage，並只會傳給 Google。</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <section class="card">
+    <h2 class="text-lg font-bold text-forest-700 mb-3">1. 出貨數量</h2>
+    <div class="flex flex-wrap items-end gap-4">
+      <div class="inline-flex rounded-lg overflow-hidden">
+        <button type="button" id="uTon" class="seg on">公噸</button>
+        <button type="button" id="uPc" class="seg">顆數</button>
+      </div>
+      <div class="w-48">
+        <label class="lbl" for="qty">數量</label>
+        <input id="qty" type="number" min="0" step="any" value="20" class="inp">
+      </div>
+      <p id="hint" class="text-sm text-forest-700 bg-forest-50 border border-forest-100 rounded-lg px-3 py-2"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="text-lg font-bold text-forest-700 mb-3">2. 產地、目的地與運具</h2>
+    <div class="grid md:grid-cols-2 gap-6"><div id="locO"></div><div id="locT"></div></div>
+    <label id="intlRow" class="hidden mt-3 flex items-center gap-2 text-sm"><input id="intl" type="checkbox" class="w-4 h-4 accent-green-700">此路線為國際（跨海）運輸。自訂座標無法判斷國家時，請自行勾選。</label>
+    <div class="grid sm:grid-cols-2 gap-4 mt-4 items-end">
+      <div><label class="lbl" for="mode">運具</label><select id="mode" class="inp"></select></div>
+      <p id="dist" class="text-sm text-forest-600 pb-2"></p>
+    </div>
+    <div id="vehBox" class="hidden mt-3 grid sm:grid-cols-3 gap-3 items-end">
+      <div><label class="lbl" for="vName">載具名稱</label><input id="vName" class="inp" maxlength="40" placeholder="例如：電動貨車"></div>
+      <div><label class="lbl" for="vCoef">係數（kg CO2e／公噸·公里）</label><input id="vCoef" type="number" min="0" step="any" class="inp" placeholder="例如 0.05"></div>
+      <div><button type="button" id="vAi" class="border border-forest-700 text-forest-700 rounded-lg px-3 py-2 text-sm">請 AI 估算係數</button></div>
+      <p id="vPrev" class="sm:col-span-3 text-xs text-forest-600"></p>
+      <p id="vNote" class="sm:col-span-3 text-xs text-stone-500"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold text-forest-700">3. 採收／加工廢棄物處理（選填）</h2>
+      <label class="flex items-center gap-2 text-sm cursor-pointer"><input id="wOn" type="checkbox" checked class="w-4 h-4 accent-green-700">填寫廢棄物處理</label>
+    </div>
+    <p class="text-xs text-stone-500 mt-1">未填寫或選「無／未產生」時，系統視為直接丟棄一般垃圾計算（係數 0.65 kg CO2e／公斤，採保守的掩埋等級）。若各部位重量都是 0，會依出貨顆數與每顆預設重量估算。</p>
+    <div id="wUnitRow" class="mt-3 flex flex-wrap items-center gap-3">
+      <div class="inline-flex rounded-lg overflow-hidden"><button type="button" id="wuKg" class="seg on">公斤</button><button type="button" id="wuPc" class="seg">顆數</button></div>
+      <p class="text-xs text-stone-500">選「顆數」時，請輸入產生該部位廢棄物的鳳梨顆數，系統會用每顆公斤數換算。預設值是概略估計，可自行修改。</p>
+    </div>
+    <div id="wBody" class="mt-3 grid md:grid-cols-3 gap-4"></div>
+  </section>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <button id="go" class="bg-forest-700 hover:bg-forest-800 text-white font-bold rounded-xl px-6 py-3">開始計算與 ESG 分析</button>
+    <button id="clear" type="button" class="border border-red-300 text-red-700 hover:bg-red-50 font-semibold rounded-xl px-5 py-3">清除歷史紀錄</button>
+    <span id="busy" class="text-sm text-stone-500"></span>
+    <span id="err" class="text-sm text-red-600"></span>
+  </div>
+
+  <div id="res" class="hidden space-y-6">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card"><p class="text-sm text-stone-500">總碳排放量</p><p id="kTotal" class="text-2xl font-bold text-forest-700 mt-1"></p><p class="text-xs text-stone-400">kg CO2e</p></div>
+      <div class="card"><p class="text-sm text-stone-500">單位產品碳足跡</p><p id="kUnit" class="text-2xl font-bold text-forest-700 mt-1"></p><p class="text-xs text-stone-400">kg CO2e／公斤</p></div>
+      <div class="card"><p class="text-sm text-stone-500">與前次紀錄對比</p><p id="kDiff" class="text-2xl font-bold mt-1"></p><p id="kDiffSub" class="text-xs text-stone-400"></p></div>
+      <div class="card"><p class="text-sm text-stone-500">ESG 綜合評級</p><p id="kGrade" class="text-4xl font-extrabold mt-1"></p><p id="kGradeSub" class="text-xs text-stone-400"></p></div>
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-4">
+      <div class="card"><h3 class="font-bold text-forest-700 mb-2">碳排結構</h3><div class="h-64"><canvas id="cPie"></canvas></div><p id="pieNote" class="text-xs text-stone-500 mt-2"></p></div>
+      <div class="card"><h3 class="font-bold text-forest-700 mb-2">單位碳足跡：歷史批次對比</h3><div class="h-64"><canvas id="cBar"></canvas></div></div>
+    </section>
+
+    <section class="card">
+      <h3 class="font-bold text-forest-700">ESG 與前次對比</h3>
+      <p id="cmpSub" class="text-xs text-stone-500 mb-3"></p>
+      <div class="overflow-x-auto"><table id="cmpT" class="w-full text-sm"></table></div>
+    </section>
+
+    <section class="card">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="font-bold text-forest-700">永續報告與 ESG 改善建議</h3>
+        <span id="src" class="text-xs bg-gold-100 text-gold-600 rounded-full px-3 py-1"></span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-forest-50 rounded-xl p-4"><h4 class="font-bold text-forest-700 mb-2">E 環境減碳</h4><ul id="rE" class="list-disc pl-5 space-y-2 text-sm"></ul></div>
+        <div class="bg-gold-100 rounded-xl p-4"><h4 class="font-bold text-gold-600 mb-2">S 在地農業與循環經濟</h4><ul id="rS" class="list-disc pl-5 space-y-2 text-sm"></ul></div>
+        <div class="bg-stone-100 rounded-xl p-4"><h4 class="font-bold text-stone-700 mb-2">G 供應鏈透明度</h4><ul id="rG" class="list-disc pl-5 space-y-2 text-sm"></ul></div>
+      </div>
+      <div class="mt-4">
+        <h4 class="font-bold text-forest-700 mb-2">廢棄物處理明細（已納入 ESG 評估）</h4>
+        <div class="overflow-x-auto"><table id="wT" class="w-full text-sm"></table></div>
+        <p id="wNote" class="text-xs text-stone-500 mt-2"></p>
+      </div>
+      <div class="mt-4 bg-forest-50 border border-forest-100 rounded-xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h4 class="font-bold text-forest-700">AI 運算建議</h4><span id="aiSrc" class="text-xs bg-gold-100 text-gold-600 rounded-full px-3 py-1"></span></div>
+        <ul id="aiL" class="space-y-3 text-sm"></ul>
+      </div>
+      <div id="otherNotes" class="mt-4 text-xs text-stone-500"></div>
+    </section>
+
+    <section class="card">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-forest-700">歷史紀錄管理</h3>
+        <div class="flex gap-2">
+          <button id="save" class="bg-gold-500 hover:bg-gold-400 text-forest-800 rounded-lg px-4 py-2 text-sm font-semibold">儲存本次紀錄</button>
+        </div>
+      </div>
+      <p id="histInfo" class="text-sm text-stone-500 mt-3"></p>
+    </section>
+  </div>
+</main>
+
+<div id="modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl">
+    <h3 id="mTitle" class="font-bold text-lg text-forest-700">清除所有歷史紀錄？</h3>
+    <p class="text-sm text-stone-600 mt-2">這會刪除這個瀏覽器裡儲存的所有批次紀錄（包含內建範例），無法復原。</p>
+    <div class="flex justify-end gap-2 mt-5">
+      <button id="mNo" type="button" class="border border-stone-300 rounded-lg px-4 py-2 text-sm">取消</button>
+      <button id="mYes" type="button" class="bg-red-600 hover:bg-red-700 text-white rounded-lg px-4 py-2 text-sm font-semibold">確定清除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=1)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- 地點資料：國家 > 縣市/州 > 鄉鎮市區 = [緯度, 經度] ---------- */
+const LOC={
+ '台灣':{
+  '高雄市':{'大樹區':[22.6925,120.4286],'旗山區':[22.8883,120.4833],'美濃區':[22.8995,120.5416],'燕巢區':[22.7936,120.36],'田寮區':[22.8642,120.3578],'鳥松區':[22.658,120.3647],'仁武區':[22.7007,120.3489],'大寮區':[22.6055,120.3951],'林園區':[22.5008,120.3965],'鳳山區':[22.627,120.3578],'岡山區':[22.7953,120.2956],'路竹區':[22.8553,120.2616],'左營區':[22.688,120.295],'三民區':[22.6475,120.322],'前鎮區':[22.5919,120.315],'小港區':[22.565,120.35]},
+  '屏東縣':{'屏東市':[22.6692,120.4863],'高樹鄉':[22.8172,120.5981],'內埔鄉':[22.6128,120.5686],'里港鄉':[22.7756,120.4953],'九如鄉':[22.7381,120.49],'鹽埔鄉':[22.7461,120.57],'長治鄉':[22.6772,120.5272],'麟洛鄉':[22.6492,120.5222],'竹田鄉':[22.5878,120.5444],'萬丹鄉':[22.5878,120.4817],'潮州鎮':[22.5508,120.5433],'新埤鄉':[22.467,120.597],'枋寮鄉':[22.3664,120.5933],'車城鄉':[22.0722,120.7106],'恆春鎮':[22.002,120.744],'滿州鄉':[22.02,120.84]},
+  '台南市':{'關廟區':[22.9633,120.3278],'龍崎區':[22.965,120.36],'歸仁區':[22.9667,120.295],'新化區':[23.0386,120.3114],'玉井區':[23.1239,120.4608],'楠西區':[23.1736,120.485],'南化區':[23.04,120.475],'仁德區':[22.9722,120.2519],'永康區':[23.0261,120.2575],'東區':[22.98,120.225],'安平區':[22.995,120.165],'善化區':[23.133,120.2967],'麻豆區':[23.1822,120.2486],'新營區':[23.31,120.315]},
+  '嘉義縣':{'民雄鄉':[23.5517,120.4314],'大林鎮':[23.605,120.456],'溪口鄉':[23.599,120.398],'新港鄉':[23.555,120.348],'中埔鄉':[23.42,120.52],'水上鄉':[23.43,120.4],'竹崎鄉':[23.52,120.55],'朴子市':[23.465,120.247],'太保市':[23.459,120.329],'布袋鎮':[23.377,120.166]},
+  '嘉義市':{'東區':[23.48,120.46],'西區':[23.48,120.44]},
+  '雲林縣':{'斗六市':[23.711,120.543],'古坑鄉':[23.642,120.564],'斗南鎮':[23.679,120.479],'虎尾鎮':[23.708,120.43],'西螺鎮':[23.798,120.466],'北港鎮':[23.575,120.305]},
+  '彰化縣':{'彰化市':[24.081,120.539],'員林市':[23.959,120.574],'北斗鎮':[23.87,120.52],'田中鎮':[23.857,120.59],'二水鄉':[23.81,120.619],'鹿港鎮':[24.058,120.434]},
+  '南投縣':{'南投市':[23.912,120.686],'草屯鎮':[23.977,120.68],'埔里鎮':[23.964,120.971],'竹山鎮':[23.756,120.677],'集集鎮':[23.831,120.783],'水里鄉':[23.811,120.854]},
+  '台中市':{'西屯區':[24.1815,120.617],'北屯區':[24.183,120.686],'南屯區':[24.138,120.643],'太平區':[24.126,120.719],'大里區':[24.099,120.678],'霧峰區':[24.062,120.699],'新社區':[24.234,120.81],'東勢區':[24.258,120.828],'豐原區':[24.253,120.722],'沙鹿區':[24.233,120.56],'清水區':[24.269,120.56],'梧棲區':[24.254,120.53]},
+  '苗栗縣':{'苗栗市':[24.565,120.82],'頭份市':[24.689,120.912],'竹南鎮':[24.685,120.878],'苑裡鎮':[24.443,120.649]},
+  '新竹縣':{'竹北市':[24.839,121.004],'竹東鎮':[24.732,121.09]},
+  '新竹市':{'東區':[24.801,120.971],'北區':[24.8156,120.9575],'香山區':[24.769,120.9]},
+  '桃園市':{'桃園區':[24.993,121.301],'中壢區':[24.965,121.225],'平鎮區':[24.944,121.218],'蘆竹區':[25.045,121.292],'大園區':[25.063,121.196]},
+  '新北市':{'板橋區':[25.012,121.462],'三重區':[25.062,121.488],'新莊區':[25.036,121.451],'中和區':[24.999,121.494],'永和區':[25.008,121.515],'淡水區':[25.169,121.44],'汐止區':[25.067,121.66]},
+  '台北市':{'信義區':[25.033,121.5654],'大安區':[25.026,121.543],'中山區':[25.064,121.533],'內湖區':[25.083,121.594],'士林區':[25.093,121.525],'松山區':[25.05,121.578],'南港區':[25.055,121.607],'萬華區':[25.034,121.499],'中正區':[25.032,121.519],'大同區':[25.063,121.513]},
+  '基隆市':{'中正區':[25.15,121.76],'仁愛區':[25.128,121.742]},
+  '宜蘭縣':{'宜蘭市':[24.757,121.753],'羅東鎮':[24.677,121.766]},
+  '花蓮縣':{'花蓮市':[23.977,121.604],'光復鄉':[23.669,121.422],'瑞穗鄉':[23.496,121.376],'玉里鎮':[23.334,121.312]},
+  '台東縣':{'台東市':[22.758,121.144],'卑南鄉':[22.787,121.083],'關山鎮':[23.047,121.163],'池上鄉':[23.122,121.219],'成功鎮':[23.099,121.378]},
+  '澎湖縣':{'馬公市':[23.566,119.579]},
+  '金門縣':{'金城鎮':[24.437,118.317]},
+  '連江縣':{'南竿鄉':[26.159,119.95]}},
+ '日本':{
+  '東京都':{'港區':[35.6581,139.7514],'中央區':[35.67,139.772],'新宿區':[35.6938,139.7034],'江東區':[35.6727,139.8173],'大田區':[35.5613,139.7161]},
+  '大阪府':{'大阪市':[34.6937,135.5023],'堺市':[34.5733,135.483]},
+  '神奈川縣':{'橫濱市':[35.4437,139.638]},
+  '愛知縣':{'名古屋市':[35.1815,136.9066]},
+  '京都府':{'京都市':[35.0116,135.7681]},
+  '兵庫縣':{'神戶市':[34.6901,135.1955]},
+  '福岡縣':{'福岡市':[33.5904,130.4017]},
+  '北海道':{'札幌市':[43.0618,141.3545]},
+  '沖繩縣':{'那霸市':[26.2124,127.6809]}},
+ '韓國':{'首爾特別市':{'中區':[37.5636,126.9976],'江南區':[37.5172,127.0473]},'釜山廣域市':{'中區':[35.106,129.032],'海雲台區':[35.1631,129.1635]},'仁川廣域市':{'中區':[37.4737,126.6216]}},
+ '香港':{'香港島':{'中西區':[22.282,114.158]},'九龍':{'油尖旺':[22.311,114.169]}},
+ '新加坡':{'中區':{'中區':[1.2897,103.8501]},'西區':{'裕廊':[1.3329,103.7436]},'東區':{'勿洛':[1.3236,103.9273]},'北區':{'兀蘭':[1.4382,103.789]}},
+ '馬來西亞':{'聯邦直轄區':{'吉隆坡':[3.139,101.6869]},'柔佛州':{'新山':[1.4927,103.7414]},'檳城州':{'喬治市':[5.4141,100.3288]}},
+ '泰國':{'曼谷':{'曼谷':[13.7563,100.5018]}},
+ '越南':{'胡志明市':{'胡志明市':[10.8231,106.6297]},'河內':{'河內':[21.0278,105.8342]}},
+ '菲律賓':{'大馬尼拉':{'馬尼拉':[14.5995,120.9842]}},
+ '印尼':{'雅加達':{'雅加達':[-6.2088,106.8456]}},
+ '澳洲':{'新南威爾斯州':{'雪梨':[-33.8688,151.2093]},'維多利亞州':{'墨爾本':[-37.8136,144.9631]}},
+ '紐西蘭':{'奧克蘭':{'奧克蘭':[-36.8485,174.7633]}},
+ '美國':{'加州':{'洛杉磯':[34.0522,-118.2437],'舊金山':[37.7749,-122.4194]},'紐約州':{'紐約市':[40.7128,-74.006]},'華盛頓州':{'西雅圖':[47.6062,-122.3321]},'德州':{'休士頓':[29.7604,-95.3698]},'夏威夷州':{'檀香山':[21.3069,-157.8583]}},
+ '加拿大':{'卑詩省':{'溫哥華':[49.2827,-123.1207]},'安大略省':{'多倫多':[43.6532,-79.3832]}},
+ '英國':{'英格蘭':{'倫敦':[51.5072,-0.1276]}},
+ '德國':{'漢堡':{'漢堡':[53.5511,9.9937]}},
+ '荷蘭':{'南荷蘭省':{'鹿特丹':[51.9244,4.4777]}},
+ '阿拉伯聯合大公國':{'杜拜':{'杜拜':[25.2048,55.2708]}}
+};
+const COEF={truck:0.13,cold:0.17,sea:0.015,air:0.85};
+const MODE_NAME={truck:'國內大貨車',cold:'冷藏貨車',sea:'國際海運貨櫃',air:'國際空運'};
+const METHODS=[['none','無／未產生（視為直接丟棄）',0],['compost','堆肥／有機肥',-0.03],['feed','動物飼料',-0.03],['fiber','抽鳳梨纖維／紡織',-0.2],['paper','製成環保再生紙／包材',-0.2],['enzyme','萃取鳳梨酵素',-0.2],['landfill','掩埋',0.65],['incin','焚化',0.3],['other','其他（自填處理方式）',null]];
+const DISCARD=0.65,RECOV=['compost','feed','fiber','paper','enzyme'];
+const PARTS=[['leaf','鳳梨葉','Pineapple Leaves'],['peel','果皮','Pineapple Peel'],['core','果核','Pineapple Core']];
+
+/* ---------- 地點：選單或自行輸入 ---------- */
+const CC={'台灣':'tw','日本':'jp','韓國':'kr','香港':'hk','新加坡':'sg','馬來西亞':'my','泰國':'th','越南':'vn','菲律賓':'ph','印尼':'id','澳洲':'au','紐西蘭':'nz','美國':'us','加拿大':'ca','英國':'gb','德國':'de','荷蘭':'nl','阿拉伯聯合大公國':'ae'};
+const LS={o:{mode:'preset',geo:null},t:{mode:'preset',geo:null}};
+const fill=(el,arr,ph)=>{el.innerHTML=`<option value="">${ph}</option>`+arr.map(x=>`<option>${x}</option>`).join('')};
+function buildLoc(p,title){
+ $('loc'+p.toUpperCase()).innerHTML=`
+  <div class="flex items-center justify-between mb-2"><p class="font-semibold text-gold-600">${title}</p>
+   <div class="inline-flex rounded-lg overflow-hidden text-sm"><button type="button" id="${p}Bp" class="seg on">選單</button><button type="button" id="${p}Bc" class="seg">自行輸入</button></div></div>
+  <div id="${p}P"><div class="grid grid-cols-3 gap-2"><select id="${p}C" class="inp"></select><select id="${p}R" class="inp"></select><select id="${p}D" class="inp"></select></div>
+   <div class="flex gap-2 mt-2"><input id="${p}A" class="inp" maxlength="80" placeholder="詳細地址、村里或地標（選填），例如：中山路 100 號"><button type="button" id="${p}FB" class="border border-forest-700 text-forest-700 rounded-lg px-3 text-sm whitespace-nowrap">精確定位</button></div>
+   <p id="${p}FS" class="text-xs text-stone-500 mt-1"></p></div>
+  <div id="${p}X" class="hidden">
+   <div class="flex gap-2"><input id="${p}Q" class="inp" maxlength="120" placeholder="輸入地址或地名，例如：雲林縣古坑鄉"><button type="button" id="${p}G" class="bg-forest-700 text-white rounded-lg px-3 text-sm whitespace-nowrap">查詢位置</button></div>
+   <p id="${p}S" class="text-xs text-stone-500 mt-1">也可直接輸入「緯度,經度」，例如 22.69,120.43</p></div>`;
+ const setMode=m=>{LS[p].mode=m;$(p+'Bp').classList.toggle('on',m==='preset');$(p+'Bc').classList.toggle('on',m==='custom');
+  $(p+'P').classList.toggle('hidden',m==='custom');$(p+'X').classList.toggle('hidden',m==='preset');upd()};
+ $(p+'Bp').onclick=()=>setMode('preset');$(p+'Bc').onclick=()=>setMode('custom');
+ $(p+'G').onclick=()=>geocode(p);
+ $(p+'FB').onclick=()=>geocodeFine(p);$(p+'A').oninput=()=>upd();$(p+'A').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();geocodeFine(p)}};
+ $(p+'Q').oninput=()=>{LS[p].geo=null;upd()};
+ $(p+'Q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();geocode(p)}};
+}
+function cascade(p){
+ const c=$(p+'C'),r=$(p+'R'),d=$(p+'D');
+ fill(c,Object.keys(LOC),'國家');fill(r,[],'縣市／州');fill(d,[],'鄉鎮市區');
+ c.onchange=()=>{fill(r,c.value?Object.keys(LOC[c.value]):[],'縣市／州');fill(d,[],'鄉鎮市區');upd()};
+ r.onchange=()=>{fill(d,r.value?Object.keys(LOC[c.value][r.value]):[],'鄉鎮市區');upd()};
+ d.onchange=upd;
+}
+async function geocode(p){
+ const q=$(p+'Q').value.trim(),st=$(p+'S');
+ if(!q){st.textContent='請先輸入地點。';return}
+ const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)\s*$/);
+ if(m){const la=+m[1],lo=+m[2];
+  if(Math.abs(la)>90||Math.abs(lo)>180){LS[p].geo=null;st.textContent='經緯度超出範圍，請重新輸入。';return upd()}
+  LS[p].geo={label:`座標 ${la}, ${lo}`,ll:[la,lo],cc:null};st.textContent=`已使用座標 ${la}, ${lo}（無法判斷國家，請在下方確認是否為國際運輸）`;return upd();}
+ st.textContent='查詢中…';
+ try{
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=zh-TW&q='+encodeURIComponent(q));
+  const j=await r.json();
+  if(!j.length){LS[p].geo=null;st.textContent='找不到這個地點，請換個寫法，或直接輸入「緯度,經度」。'}
+  else{const x=j[0];LS[p].geo={label:x.display_name,ll:[+x.lat,+x.lon],cc:(x.address&&x.address.country_code)||null};st.textContent='已定位：'+x.display_name}
+ }catch(e){LS[p].geo=null;st.textContent='查詢失敗，可能是網路問題。請稍後再試，或直接輸入「緯度,經度」。'}
+ upd();
+}
+function fineStat(p){
+ const st=$(p+'FS');if(!st)return;
+ const c=$(p+'C').value,r=$(p+'R').value,d=$(p+'D').value,a=$(p+'A').value.trim(),f=LS[p].fine;
+ if(f&&d&&f.key===c+'|'+r+'|'+d+'|'+a)return;
+ st.textContent=a?'按「精確定位」後才會使用這個地址；目前使用鄉鎮市區中心點。':'未填寫時，使用鄉鎮市區中心點計算距離。';
+}
+async function geocodeFine(p){
+ const c=$(p+'C').value,r=$(p+'R').value,d=$(p+'D').value,a=$(p+'A').value.trim(),st=$(p+'FS');
+ if(!d){st.textContent='請先選擇國家、縣市與鄉鎮市區。';return}
+ if(!a){st.textContent='請輸入詳細地址、村里或地標。';return}
+ st.textContent='定位中…';
+ try{
+  const res=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=zh-TW&q='+encodeURIComponent([a,d,r,c].join(', ')));
+  const j=await res.json();
+  if(!j.length){LS[p].fine=null;st.textContent='找不到這個地址，仍使用鄉鎮市區中心點。'}
+  else{const ll=[+j[0].lat,+j[0].lon],gap=hav(LOC[c][r][d],ll);
+   if(gap>60){LS[p].fine=null;st.textContent=`定位結果離「${d}」約 ${fmt(gap,0)} 公里，可能不正確，已忽略，仍使用鄉鎮市區中心點。`}
+   else{LS[p].fine={key:c+'|'+r+'|'+d+'|'+a,ll};st.textContent='已精確定位：'+j[0].display_name}}
+ }catch(e){LS[p].fine=null;st.textContent='定位失敗，可能是網路問題，仍使用鄉鎮市區中心點。'}
+ upd();
+}
+function pt(p){
+ if(LS[p].mode==='custom')return LS[p].geo;
+ const c=$(p+'C').value,r=$(p+'R').value,d=$(p+'D').value;
+ if(!d)return null;const a=$(p+'A').value.trim(),f=LS[p].fine,use=!!f&&f.key===c+'|'+r+'|'+d+'|'+a;
+ return{label:c+r+d+(use?'・'+a:''),ll:use?f.ll:LOC[c][r][d],cc:CC[c]};
+}
+function hav(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b[0]-a[0]),dLo=t(b[1]-a[1]);
+ const h=Math.sin(dLa/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+
+/* ---------- 數量、距離與運具 ---------- */
+let unit='ton';
+const kgNow=()=>{const q=parseFloat($('qty').value)||0;return unit==='ton'?q*1000:q*1.35};
+function setUnit(u){unit=u;$('uTon').classList.toggle('on',u==='ton');$('uPc').classList.toggle('on',u==='pc');upd()}
+function route(){
+ const a=pt('o'),b=pt('t');if(!a||!b)return null;
+ const known=!!(a.cc&&b.cc);
+ return{a,b,dist:hav(a.ll,b.ll),known,intl:known?a.cc!==b.cc:$('intl').checked};
+}
+const coefOf=m=>m==='custom'?parseFloat($('vCoef').value):COEF[m];
+const modeName=m=>m==='custom'?($('vName').value.trim()||'自訂載具'):MODE_NAME[m];
+const vehUpd=()=>$('vehBox').classList.toggle('hidden',$('mode').value!=='custom');
+function upd(){
+ fineStat('o');fineStat('t');
+ const k=kgNow();
+ const q=(parseFloat($('qty').value)||0).toLocaleString('zh-TW',{maximumFractionDigits:3});
+ $('hint').textContent=unit==='ton'?`換算結果：${q} 公噸 = ${fmt(k,0)} 公斤（1 公噸 = 1,000 公斤；系統內部以公斤計算）`:`換算結果：${q} 顆 × 1.35 公斤／顆 = ${fmt(k,1)} 公斤（約 ${fmt(k/1000,3)} 公噸）`;
+ const rt=route(),sel=$('mode'),prev=sel.value;
+ $('intlRow').classList.toggle('hidden',!(rt&&!rt.known));
+ if(!rt){$('dist').textContent='請選擇或查詢完整的產地與目的地，系統會計算距離。';
+  sel.innerHTML='<option value="">請先選擇地點</option><option value="custom">自訂載具…</option>';
+  if(prev==='custom')sel.value='custom';vehUpd();return}
+ $('dist').textContent=`直線距離約 ${fmt(rt.dist,0)} 公里，${rt.intl?'跨海，屬國際運輸':'屬國內運輸'}`;
+ const o=(rt.intl?['sea','air']:['truck','cold']).concat('custom');
+ sel.innerHTML=o.map(m=>m==='custom'?'<option value="custom">自訂載具…</option>':`<option value="${m}">${MODE_NAME[m]}（${COEF[m]}）</option>`).join('');
+ if(o.includes(prev))sel.value=prev;
+ vehUpd();
+}
+$('vAi').onclick=async()=>{
+ const n=$('vName').value.trim(),note=$('vNote'),btn=$('vAi');
+ if(!n){note.textContent='請先輸入載具名稱。';return}
+ btn.disabled=true;note.textContent='估算中…（逾時會自動改用本地模型）';
+ const r=await estVeh(n);
+ $('vCoef').value=r.f;$('vCoef').dataset.auto='1';
+ note.textContent=(r.src==='local'?'已透過智慧特徵模型估算：':`由${SRC[r.src]}估算：`)+r.why+'（僅供參考，可自行修改）';
+ btn.disabled=false;
+};
+$('vName').oninput=()=>{
+ const n=$('vName').value.trim(),c=$('vCoef');
+ if(!n){$('vPrev').textContent='';return}
+ const r=vehLocal(n);$('vPrev').textContent=`智慧特徵預覽：約 ${r.f}（${r.why}）`;
+ if(!c.value||c.dataset.auto==='1'){c.value=r.f;c.dataset.auto='1'}
+};
+$('vCoef').oninput=()=>{$('vCoef').dataset.auto='0'};
+
+/* ---------- 廢棄物表單 ---------- */
+const PF={leaf:0.5,peel:0.25,core:0.08},PN={leaf:'單株採收後葉片概估，變動大',peel:'依 1.35 公斤金鑽鳳梨概估',core:'依 1.35 公斤金鑽鳳梨概估'};let wUnit='kg';
+$('wBody').innerHTML=PARTS.map(([k,zh,en])=>`
+ <div class="border border-stone-200 rounded-xl p-3">
+  <p class="font-semibold text-forest-700">${zh} <span class="text-xs text-stone-400 font-normal">${en}</span></p>
+  <label class="lbl mt-2" id="wl_${k}" for="w_${k}">重量（公斤）</label>
+  <input id="w_${k}" type="number" min="0" step="any" value="0" class="inp">
+  <div id="fw_${k}" class="hidden mt-2"><label class="lbl" for="f_${k}">每顆約幾公斤</label><div class="flex items-center gap-2"><input id="f_${k}" type="number" min="0" step="any" value="${PF[k]}" class="inp" style="max-width:6rem"><span class="text-xs text-stone-500">市面約 ${PF[k]} 公斤／顆（${PN[k]}，可自行修改）</span></div></div>
+  <p id="h_${k}" class="text-xs text-stone-500 mt-1"></p>
+  <label class="lbl mt-2" for="m_${k}">處理方式</label>
+  <select id="m_${k}" class="inp">${METHODS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select>
+  <input id="o_${k}" type="text" maxlength="60" class="inp mt-2 hidden" placeholder="例如：交由生技廠製成植物皮革">
+  <p id="op_${k}" class="text-xs text-forest-600 mt-1"></p>
+ </div>`).join('');
+PARTS.forEach(([k])=>{
+ $('m_'+k).onchange=e=>{$('o_'+k).classList.toggle('hidden',e.target.value!=='other');if(e.target.value!=='other')$('op_'+k).textContent='';else $('o_'+k).oninput()};
+ $('o_'+k).oninput=()=>{const x=$('o_'+k).value.trim();$('op_'+k).textContent=x?(r=>`智慧特徵預覽：係數 ${r.f}（${r.why}）`)(wasteLocal(x)):''};
+});
+$('wOn').onchange=e=>['wBody','wUnitRow'].forEach(i=>$(i).classList.toggle('hidden',!e.target.checked));
+function wKg(k){const v=parseFloat($('w_'+k).value)||0;return wUnit==='kg'?v:v*(parseFloat($('f_'+k).value)||0)}
+function wUpd(){
+ $('wuKg').classList.toggle('on',wUnit==='kg');$('wuPc').classList.toggle('on',wUnit==='pc');
+ PARTS.forEach(([k])=>{
+  $('wl_'+k).textContent=wUnit==='kg'?'重量（公斤）':'數量（顆）';
+  $('fw_'+k).classList.toggle('hidden',wUnit==='kg');
+  $('h_'+k).textContent=wUnit==='kg'?'':`換算約 ${fmt(wKg(k),1)} 公斤`;
+ });
+}
+$('wuKg').onclick=()=>{wUnit='kg';wUpd()};$('wuPc').onclick=()=>{wUnit='pc';PARTS.forEach(([k])=>{if(!parseFloat($('f_'+k).value))$('f_'+k).value=PF[k]});wUpd()};
+PARTS.forEach(([k])=>{$('w_'+k).oninput=wUpd;$('f_'+k).oninput=wUpd});
+wUpd();
+
+/* ---------- AI 與智慧運算引擎：Gemini → 免費 AI → 本地智慧特徵模型 ---------- */
+const getKey=()=>localStorage.getItem('pf_gkey')||'';
+const freeOn=()=>localStorage.getItem('pf_free')!=='0';
+const aiAny=()=>!!getKey()||freeOn();
+const SRC={gemini:'Gemini 2.5 Flash',free:'免費 AI（Pollinations）',local:'智慧特徵模型'};
+function keyStat(){$('gstat').textContent=getKey()?'已儲存 Key，Gemini 優先使用；失敗時自動改用免費 AI 或本地模型。':'未設定 Key，使用免費 AI 與本地模型。'}
+$('gkey').value=getKey();keyStat();$('freeOn').checked=freeOn();
+$('freeOn').onchange=e=>{try{localStorage.setItem('pf_free',e.target.checked?'1':'0')}catch(x){}};
+$('gsave').onclick=()=>{const v=$('gkey').value.trim();v?localStorage.setItem('pf_gkey',v):localStorage.removeItem('pf_gkey');keyStat()};
+$('gdel').onclick=()=>{localStorage.removeItem('pf_gkey');$('gkey').value='';keyStat()};
+const parseJ=s=>{s=String(s).replace(/```json|```/g,'');const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('nojson');return JSON.parse(s.slice(a,b+1))};
+async function gem(prompt,ms=20000){
+ const key=getKey();if(!key)throw new Error('nokey');
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms);
+ try{
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+   method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.3}})});
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();return parseJ(j.candidates[0].content.parts[0].text);
+ }finally{clearTimeout(to)}
+}
+async function freeAI(prompt,ms){
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms);
+ try{
+  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({model:'openai',temperature:0.3,messages:[{role:'system',content:'你是嚴謹的碳足跡分析助手。只回傳一個合法的 JSON 物件，不要任何其他文字。'},{role:'user',content:prompt}]})});
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();return parseJ(j.choices[0].message.content);
+ }finally{clearTimeout(to)}
+}
+/* 三軌備援：回傳 {d,src} 或 null（呼叫端再改用本地模型） */
+async function aiJSON(prompt,valid,ms){
+ if(getKey()){try{const d=await gem(prompt,ms+8000);if(valid(d))return{d,src:'gemini'}}catch(e){}}
+ if(freeOn()){try{const d=await freeAI(prompt,ms);if(valid(d))return{d,src:'free'}}catch(e){}}
+ return null;
+}
+/* ---------- 本地端智慧特徵推算：關鍵字語意特徵 × 權重計分 ---------- */
+function vehLocal(name){
+ const s=String(name).toLowerCase(),has=re=>re.test(s);
+ if(!s.trim())return{f:0.13,why:'未輸入名稱，以一般貨車 0.13 為基準'};
+ if(has(/腳踏車|自行車|人力|步行|手推|牛車|bicycle|\bbike\b|cargo ?bike|walk/))return{f:0,why:'人力載具，視為零排放'};
+ let base=0.13,kind='一般貨車（預設）';
+ if(has(/空運|飛機|航空|貨機|無人機|\bair\b|plane|flight|drone/)){base=0.85;kind='空運'}
+ else if(has(/海運|貨輪|輪船|船|ship|vessel|ferry|\bsea\b/)){base=0.015;kind='海運'}
+ else if(has(/火車|鐵路|台鐵|列車|train|\brail/)){base=0.03;kind='鐵路'}
+ else if(has(/機車|摩托|motorcycle|scooter/)){base=0.25;kind='機車'}
+ else if(has(/貨車|卡車|貨櫃車|拖車|聯結|truck|lorry|\bvan\b|廂型/)){base=0.13;kind='貨車'}
+ let m=1;const tags=[];
+ if(has(/冷藏|冷凍|冷鏈|reefer|refriger|\bcold\b/)){m*=1.3;tags.push('冷藏／冷凍 ×1.3')}
+ if(has(/大型|重型|聯結|拖車|heavy|large/)){m*=1.15;tags.push('大型 ×1.15')}
+ if(has(/電動|純電|油電|混合|太陽能|\bev\b|electric|hybrid|solar/)){m*=0.3;tags.push('電動／油電／太陽能 ×0.3')}
+ else if(has(/生質|biodiesel|氫/)){m*=0.7;tags.push('生質／氫能 ×0.7')}
+ return{f:Math.min(3,+(base*m).toFixed(4)),why:`辨識為${kind}（基準 ${base}）${tags.length?'，'+tags.join('，'):''}`};
+}
+function wasteLocal(txt){
+ const s=String(txt).toLowerCase(),has=re=>re.test(s),hits=[];
+ if(has(/萃取|酵素|纖維|紡織|皮革|紙|包材|生質|沼氣|厭氧|發電|生物炭|活性碳|膳食|enzyme|fib(er|re)|leather|paper|biomass|biogas|biochar/))hits.push(['高值化／能源化利用',-0.2]);
+ if(has(/堆肥|有機肥|肥料|飼料|餵|回田|還田|土壤|養殖|compost|feed|fertili/))hits.push(['堆肥／飼料利用',-0.03]);
+ if(has(/露天|野燒|燃燒|燒毀/))hits.push(['露天燃燒',0.5]);
+ else if(has(/焚化|焚燒|incinerat/))hits.push(['焚化',0.3]);
+ if(has(/掩埋|填埋|丟棄|棄置|垃圾|landfill|dump/))hits.push(['掩埋／丟棄',0.65]);
+ if(!hits.length)return{f:-0.05,why:'未辨識到明確處理方式，使用預設係數 -0.05'};
+ return{f:+(hits.reduce((a,h)=>a+h[1],0)/hits.length).toFixed(3),why:'辨識為：'+hits.map(h=>`${h[0]}（${h[1]}）`).join('、')+(hits.length>1?'，取平均':'')};
+}
+const nf=d=>d?Number(d.factor):NaN;
+async function estVeh(name){
+ const r=await aiJSON(`載具：「${name}」。請估算此載具運送貨物的碳排係數（單位 kg CO2e／公噸·公里；參考值：海運 0.015、鐵路 0.03、大貨車 0.13、冷藏車 0.17、空運 0.85）。只回傳 JSON：{"factor":數字,"comment":"一句繁體中文說明"}`,
+  d=>{const x=nf(d);return Number.isFinite(x)&&x>=0&&x<=5},12000);
+ if(r)return{f:+Math.min(nf(r.d),3).toFixed(4),why:String(r.d.comment||'').slice(0,120),src:r.src};
+ const l=vehLocal(name);return{f:l.f,why:l.why,src:'local'};
+}
+async function estWaste(zh,en,w,txt){
+ const r=await aiJSON(`你是碳足跡專家。鳳梨部位：${zh}（${en}），重量 ${Math.round(w*10)/10} 公斤，處理方式：「${txt}」。請估算每公斤廢棄物的碳排係數（kg CO2e/kg，正值為排放，負值為減碳抵換，通常介於 -0.5 到 1.0），並用繁體中文給一句簡短評估。只回傳 JSON：{"factor":數字,"comment":"字串"}`,
+  d=>{const x=nf(d);return Number.isFinite(x)&&x>=-1.5&&x<=3},12000);
+ if(r)return{f:Math.max(-1,Math.min(2,+nf(r.d).toFixed(3))),why:String(r.d.comment||'').slice(0,120),src:r.src};
+ const l=wasteLocal(txt);return{f:l.f,why:l.why,src:'local'};
+}
+
+/* ---------- 歷史紀錄 ---------- */
+const SEEDX={'範例 1':{pl:0.5,tr:0.25,ws:0.03,rec:0.3,g:'B+'},'範例 2':{pl:0.5,tr:0.17,ws:0.02,rec:0.7,g:'A'}};
+function hist(){
+ try{const s=localStorage.getItem('pf_hist');if(s!==null)return JSON.parse(s).map(r=>(r.pl===undefined&&SEEDX[r.label])?{...r,...SEEDX[r.label]}:r)}catch(e){}
+ const seed=[{d:'2026-09-15',label:'範例 1',kg:20000,total:15600,unit:0.78,...SEEDX['範例 1']},{d:'2026-11-02',label:'範例 2',kg:15000,total:10350,unit:0.69,...SEEDX['範例 2']}];
+ try{localStorage.setItem('pf_hist',JSON.stringify(seed))}catch(e){}
+ return seed;
+}
+const setHist=h=>{try{localStorage.setItem('pf_hist',JSON.stringify(h))}catch(e){}};
+function histInfo(){
+ const h=hist();
+ $('histInfo').innerHTML=h.length?`目前共 ${h.length} 筆紀錄：`+h.slice(-4).map(r=>`${esc(r.d)} ${esc(r.label)}（${fmt(r.unit,2)} kg/kg）`).join('；'):'目前沒有歷史紀錄。計算後按「儲存本次紀錄」即可累積。';
+}
+
+/* ---------- 核心計算 ---------- */
+let R=null,charts={};
+async function calc(){
+ $('err').textContent='';
+ const kg=kgNow(),rt=route();
+ if(kg<=0)return $('err').textContent='請輸入大於 0 的出貨數量。';
+ if(!rt)return $('err').textContent='請完整選擇產地與目的地。';
+ const mode=$('mode').value;
+ if(!mode)return $('err').textContent='請選擇運具。';
+ const coef=coefOf(mode);
+ if(!(coef>=0))return $('err').textContent='請填入自訂載具的碳排係數（kg CO2e／公噸·公里）。';
+ const plant=kg*0.5;
+ const trans=(kg/1000)*rt.dist*coef;
+ let waste=0,notes=[],parts=[],aiUsed=false,est=false;
+ const on=$('wOn').checked;
+ const ws=PARTS.map(([k,zh,en])=>({k,zh,en,w:wKg(k),m:on?$('m_'+k).value:'none'}));
+ if(ws.every(x=>x.w<=0)){const n=kg/1.35;ws.forEach(x=>{x.w=n*PF[x.k]});est=true}
+ const idx=ws.filter(x=>x.w>0&&x.m==='other');
+ if(idx.length&&aiAny())$('busy').textContent='估算處理方式係數中…（逾時會自動改用本地模型）';
+ const rs=await Promise.all(idx.map(x=>estWaste(x.zh,x.en,x.w,$('o_'+x.k).value.trim()||'未說明')));
+ const ests={};idx.forEach((x,i)=>{ests[x.k]=rs[i]});
+ for(const {k,zh,w,m} of ws){
+  if(w<=0)continue;
+  let f,name,rec=false;
+  if(m==='other'){
+   const txt=$('o_'+k).value.trim()||'未說明',r=ests[k];name='其他：'+txt;f=r.f;
+   notes.push(`${zh}（${esc(txt)}）：${r.src==='local'?'已透過智慧特徵模型估算':'由'+SRC[r.src]+'估算'}，係數 ${f}。${esc(r.why)}`);
+   if(r.src!=='local')aiUsed=true;
+   rec=f<0;
+  }else if(m==='none'){f=DISCARD;name='直接丟棄（一般垃圾）'}
+  else{const mm=METHODS.find(x=>x[0]===m);f=mm[2];name=mm[1];rec=RECOV.includes(m)}
+  parts.push({zh,w,name,f,m,rec});waste+=w*f;
+ }
+ const wTotal=parts.reduce((s,p)=>s+p.w,0),recR=wTotal?parts.filter(p=>p.rec).reduce((s,p)=>s+p.w,0)/wTotal:0;
+ const total=plant+trans+waste,unitC=total/kg;
+ const h=hist(),prev=h.length?h[h.length-1]:null,avg=h.length?h.reduce((s,r)=>s+r.unit,0)/h.length:null;
+ R={kg,rt,mode,coef,vname:modeName(mode),plant,trans,waste,total,unit:unitC,parts,notes,prev,avg,aiUsed,wTotal,rec:recR,est,base:baseGrade(unitC),grade:grade(unitC,recR,wTotal),saved:false};
+ render();
+ const myR=R;
+ setLocal(true);
+ if(aiAny())$('busy').textContent='AI 分析中…已先顯示本地規則引擎結果，AI 完成後會自動更新，逾時則維持現有結果。';
+ const fb=aiAny()?'AI 暫時無法使用，已自動備援':'未啟用 AI';
+ const [rep,act]=await Promise.all([
+  aiJSON(reportPrompt(),d=>d&&['E','S','G'].every(k=>Array.isArray(d[k])&&d[k].length>0),22000),
+  aiJSON(aiPrompt(),d=>d&&Array.isArray(d.actions)&&d.actions.some(x=>x&&x.title),22000)]);
+ if(R!==myR)return;
+ if(rep){['E','S','G'].forEach(k=>$('r'+k).innerHTML=rep.d[k].slice(0,6).map(t=>`<li>${esc(String(t).slice(0,220))}</li>`).join(''));$('src').textContent='由 '+SRC[rep.src]+' 生成'}
+ else $('src').textContent='本地規則引擎生成（'+fb+'）';
+ if(act){showAI(act.d.actions.filter(x=>x&&x.title).slice(0,5).map(x=>({t:String(x.title).slice(0,80),d:String(x.detail||'').slice(0,200),s:Math.max(0,Math.min(R.total,Number(x.saving_kg)||0))})));$('aiSrc').textContent='由 '+SRC[act.src]+' 運算'}
+ else $('aiSrc').textContent='內建情境試算（'+fb+'）';
+ $('busy').textContent='';
+}
+function setLocal(pending){
+ const o=rules();['E','S','G'].forEach(k=>$('r'+k).innerHTML=o[k].map(t=>`<li>${esc(t)}</li>`).join(''));
+ showAI(scen());
+ $('src').textContent=pending&&aiAny()?'本地規則引擎（AI 運算中…）':'本地規則引擎';
+ $('aiSrc').textContent=pending&&aiAny()?'內建情境試算（AI 運算中…）':'內建情境試算';
+}
+function showAI(items){
+ $('aiL').innerHTML=items.map(x=>`<li class="bg-white rounded-lg p-3"><p class="font-semibold">${esc(x.t)}</p><p class="text-stone-600 mt-1">${esc(x.d)}</p><p class="text-xs text-forest-600 mt-1">預估減碳 ${fmt(x.s,0)} kg CO2e（約佔總排放 ${fmt(x.s/R.total*100,1)}%）</p></li>`).join('');
+}
+function baseGrade(u){return u<=0.55?'A+':u<=0.65?'A':u<=0.8?'B+':u<=1.0?'B':'C'}
+function grade(u,r,wt){let i=['C','B','B+','A','A+'].indexOf(baseGrade(u));if(wt>0){if(r>=0.7)i++;else if(r===0)i--}return ['C','B','B+','A','A+'][Math.max(0,Math.min(4,i))]}
+const GC={'A+':'#1B4D2B','A':'#2E7D32','B+':'#8A6400','B':'#B45309','C':'#B3261E'};
+
+function render(){
+ $('res').classList.remove('hidden');
+ $('kTotal').textContent=fmt(R.total,0);$('kUnit').textContent=fmt(R.unit,3);
+ if(R.prev){
+  const d=(R.unit-R.prev.unit)/R.prev.unit*100,down=d<=0;
+  $('kDiff').innerHTML=`<span style="color:${down?'#1f7a3d':'#c0392b'}">${down?'▼':'▲'} ${fmt(Math.abs(d),1)}%</span>`;
+  $('kDiffSub').textContent=`${down?'減碳':'增加'}，對比${R.prev.label.startsWith('範例')?'內建「'+R.prev.label+'」示範資料':'前次紀錄'}（單位碳足跡 ${fmt(R.prev.unit,2)}）`;
+ }else{$('kDiff').textContent='—';$('kDiffSub').textContent='尚無前次紀錄可對比'}
+ $('kGrade').textContent=R.grade;$('kGrade').style.color=GC[R.grade];
+ $('kGradeSub').textContent=`碳足跡評級 ${R.base}；廢棄物資源化率 ${fmt(R.rec*100,0)}%${R.grade!==R.base?'，已調整為 '+R.grade:''}`;
+ const items=[['種植生產',R.plant,'#2E7D32'],['運輸配送',R.trans,'#F5C518'],['廢棄物處理（排放）',Math.max(R.waste,0),'#8B6532']].filter(x=>x[1]>0);
+ mk('cPie',{type:'doughnut',data:{labels:items.map(x=>x[0]),datasets:[{data:items.map(x=>+x[1].toFixed(1)),backgroundColor:items.map(x=>x[2])}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+ $('pieNote').textContent=R.waste<0?`廢棄物高值化利用帶來 ${fmt(-R.waste,1)} kg CO2e 的減碳抵換，圖中以淨排放 0 表示，已計入總量。`:'圖中為各階段的排放量佔比。';
+ const labels=['本次'],data=[+R.unit.toFixed(3)],cols=['#2E7D32'];
+ if(R.prev){labels.push('前次');data.push(+R.prev.unit.toFixed(3));cols.push('#F5C518')}
+ if(R.avg!==null){labels.push('歷史平均');data.push(+R.avg.toFixed(3));cols.push('#a8a08a')}
+ mk('cBar',{type:'bar',data:{labels,datasets:[{label:'kg CO2e／公斤',data,backgroundColor:cols}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,title:{display:true,text:'kg CO2e／公斤'}}}}});
+ $('otherNotes').innerHTML=R.notes.length?'<p class="font-semibold mb-1">其他處理方式的 AI／預設估算說明</p>'+R.notes.map(n=>`<p>${n}</p>`).join(''):'';
+ $('save').disabled=false;$('save').textContent='儲存本次紀錄';
+ histInfo();cmpTable();wTable();
+ $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function mk(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),cfg)}
+
+/* ---------- 報告：規則引擎與 Gemini ---------- */
+const GL=['C','B','B+','A','A+'];
+function dataObj(){
+ const p=R.prev;
+ return{出貨公斤:Math.round(R.kg),產地:R.rt.a.label.slice(0,80),目的地:R.rt.b.label.slice(0,80),距離公里:Math.round(R.rt.dist),運具:R.vname,運輸係數:R.coef,
+  種植排放:Math.round(R.plant),運輸排放:Math.round(R.trans),廢棄物淨排放:Math.round(R.waste),總排放:Math.round(R.total),單位碳足跡:+R.unit.toFixed(3),ESG評級:R.grade,
+  廢棄物資源化率百分比:+(R.rec*100).toFixed(0),廢棄物重量為估算:R.est,
+  廢棄物明細:R.parts.map(x=>({部位:x.zh,公斤:Math.round(x.w*10)/10,處理:x.name.slice(0,60),係數:x.f,資源化:x.rec})),
+  前次:p?{單位碳足跡:p.unit,總排放:p.total,種植每公斤:p.pl,運輸每公斤:p.tr,廢棄物每公斤:p.ws,資源化率:p.rec,評級:p.g}:null};
+}
+function reportPrompt(){
+ return `你是農業永續與 ESG 顧問，請針對下列鳳梨廠商的碳足跡計算結果，用繁體中文撰寫客製化報告。資料：${JSON.stringify(dataObj())}。廢棄物處理方式（含直接丟棄）與資源化率都要納入 ESG 評述，有前次資料時請說明差異。請分別給 E（環境減碳）、S（在地農業與循環經濟）、G（供應鏈透明度）各 3 到 4 條具體、可執行的建議，每條不超過 70 字，要引用本次數字。只回傳 JSON：{"E":["..."],"S":["..."],"G":["..."]}`;
+}
+function aiPrompt(){
+ return `你是碳管理顧問。以下是鳳梨出貨批次的碳足跡資料與幾個可行的情境試算：${JSON.stringify({資料:dataObj(),情境:scen().map(x=>({標題:x.t,預估減碳kg:Math.round(x.s)}))})}。請根據資料自行運算，提出 3 到 5 項有優先順序的改善行動，每項估算可減少的碳排（saving_kg，單位 kg CO2e，不可超過總排放），並點出與前次紀錄相比的變化重點。只回傳 JSON：{"actions":[{"title":"簡短標題","detail":"繁體中文，不超過 80 字","saving_kg":數字}]}`;
+}
+function scen(){
+ const L=[],kg=R.kg;
+ if(R.mode==='air'){const s=R.trans-(kg/1000)*R.rt.dist*COEF.sea;if(s>0)L.push({t:'空運改為海運冷藏貨櫃',d:`運輸排放由 ${fmt(R.trans,0)} 降到約 ${fmt(R.trans-s,0)} kg CO2e。需確認保鮮期與到貨時程。`,s})}
+ if(R.trans>0)L.push({t:'提高運輸裝載率 20%',d:'同樣貨量用更少車次或櫃數，運輸排放約降低 17%。',s:R.trans*(1-1/1.2)});
+ R.parts.forEach(p=>{if(p.f>0){const to=p.zh==='鳳梨葉'?['抽鳳梨纖維／紡織',-0.2]:['堆肥／有機肥',-0.03];
+  L.push({t:`${p.zh}改為${to[0]}`,d:`目前「${p.name}」，${fmt(p.w,0)} 公斤改為${to[0]}，可由排放轉為抵換。`,s:p.w*(p.f-to[1])})}});
+ L.push({t:'導入有機肥與精準施肥',d:'種植是最大排放來源。以保守估計降低 5% 種植排放計算，實際成效需用農場數據驗證。',s:R.plant*0.05});
+ return L.sort((a,b)=>b.s-a.s).slice(0,5);
+}
+function rules(){
+ const E=[],S=[],G=[],t=R.total,sh=x=>fmt(x/t*100,0);
+ if(R.mode==='air'){E.push(`空運佔總碳排 ${sh(R.trans)}%，是最大的排放來源。若保鮮期允許，改用冷藏海運貨櫃，運輸排放可降低約 98%。`)}
+ else if(R.mode==='custom'){E.push(`運輸使用自訂載具「${R.vname}」（係數 ${R.coef}），佔總碳排 ${sh(R.trans)}%。建議確認係數來源，並評估提高裝載率或改用更低碳的載具。`)}
+ else if(R.mode==='sea'){E.push(`國際運輸已採海運，運輸僅佔總碳排 ${sh(R.trans)}%，屬低碳選擇。可再提高單櫃裝載率，降低每公斤的運輸排放。`)}
+ else E.push(`國內運輸佔總碳排 ${sh(R.trans)}%。可整併車次、提高滿載率，冷藏車也建議搭配低碳冷媒或電動車型。`);
+ E.push(`種植生產佔 ${sh(R.plant)}%，是核心排放來源。可減少化學肥料、導入有機肥與精準施肥，並規劃節水灌溉。`);
+ const disc=R.parts.filter(p=>p.m==='none');
+ if(R.parts.length)E.push(`廢棄物共 ${fmt(R.wTotal,0)} 公斤，資源化率 ${fmt(R.rec*100,0)}%，淨排放 ${fmt(R.waste,0)} kg CO2e。${disc.length?disc.map(p=>p.zh).join('、')+'目前以直接丟棄計算，建議優先改為資源化利用。':''}`);
+ if(R.unit>0.8)E.push(`目前單位碳足跡 ${fmt(R.unit,2)} kg/kg，ESG 評級 ${R.grade}。優先處理運輸方式與廢棄物，通常最快看到改善。`);
+ const bad=R.parts.filter(p=>p.f>0),good=R.parts.filter(p=>p.f<0);
+ S.push(good.length?`${good.map(p=>p.zh).join('、')}已轉為資源利用，可與在地農會或加工廠合作，擴大鳳梨葉纖維、果皮飼料等在地循環產業。`:'可與在地農會、加工廠合作，把鳳梨葉、果皮、果核轉為纖維、飼料或有機肥，增加農民副產品收入。');
+ if(bad.length)S.push(`${bad.map(p=>p.zh).join('、')}目前採掩埋、焚化或直接丟棄，建議優先媒合在地的堆肥或纖維再利用夥伴。`);
+ S.push('把減碳成果與契作農友分享，建立減量獎勵，並優先採購同縣市的在地資材，縮短供應鏈。');
+ G.push('保存出貨單、運輸單據與廢棄物處理憑證，作為碳足跡數據的佐證，方便買家稽核。');
+ G.push(`建議每批次都記錄並儲存（本平台可存歷史），追蹤單位碳足跡與資源化率是否逐批改善。${R.prev?`上一批單位碳足跡為 ${fmt(R.prev.unit,2)} kg/kg。`:''}`);
+ if(R.est)G.push('廢棄物重量目前是依出貨顆數估算，建議改為實際秤重，ESG 數據才有佐證力。');
+ G.push('對外揭露時，註明係數來源與系統邊界（種植、運輸、廢棄物），正式聲明前建議由第三方查證。');
+ return{E,S,G};
+}
+function cmpTable(){
+ const p=R.prev,T=$('cmpT');
+ if(!p){T.innerHTML='';$('cmpSub').textContent='尚無前次紀錄可對比。儲存這次結果後，下一批就能比較。';return}
+ $('cmpSub').textContent='對比對象：'+(p.label.startsWith('範例')?`內建「${p.label}」示範資料`:`前次紀錄（${p.d}）`)+'。綠色代表改善，紅色代表變差。';
+ const cur={unit:R.unit,total:R.total,pl:R.plant/R.kg,tr:R.trans/R.kg,ws:R.waste/R.kg,rec:R.rec*100};
+ const prv={unit:p.unit,total:p.total,pl:p.pl,tr:p.tr,ws:p.ws,rec:typeof p.rec==='number'?p.rec*100:undefined};
+ const rows=[['單位碳足跡（kg CO2e／公斤）','unit',3,-1],['總碳排（kg CO2e）','total',0,-1],['種植碳排（kg／公斤）','pl',3,-1],['運輸碳排（kg／公斤）','tr',3,-1],['廢棄物淨排放（kg／公斤）','ws',3,-1],['廢棄物資源化率（%）','rec',0,1]];
+ let h='<tr class="text-left text-stone-500"><th class="py-1 pr-3">項目</th><th class="pr-3">本次</th><th class="pr-3">前次</th><th>變化</th></tr>';
+ rows.forEach(([n,k,d,dir])=>{
+  const a=cur[k],b=prv[k];let ch='—';
+  if(typeof b==='number'&&isFinite(b)){const df=a-b;
+   if(Math.abs(df)<Math.pow(10,-d)/2)ch='持平';
+   else{const good=df*dir>0,pc=(Math.abs(b)>1e-6&&k!=='ws')?` (${fmt(Math.abs(df/b)*100,1)}%)`:'';
+    ch=`<span style="color:${good?'#1f7a3d':'#c0392b'}">${df>0?'▲':'▼'} ${fmt(Math.abs(df),d)}${pc}</span>`}}
+  h+=`<tr class="border-t border-stone-100"><td class="py-1.5 pr-3">${n}</td><td class="pr-3 font-semibold">${fmt(a,d)}</td><td class="pr-3">${typeof b==='number'?fmt(b,d):'—'}</td><td>${ch}</td></tr>`;
+ });
+ let gc='—';
+ if(p.g){const df=GL.indexOf(R.grade)-GL.indexOf(p.g);gc=df===0?'持平':`<span style="color:${df>0?'#1f7a3d':'#c0392b'}">${df>0?'▲ 提升':'▼ 下降'}</span>`}
+ h+=`<tr class="border-t border-stone-100"><td class="py-1.5 pr-3">ESG 評級</td><td class="pr-3 font-semibold">${R.grade}</td><td class="pr-3">${p.g||'—'}</td><td>${gc}</td></tr>`;
+ T.innerHTML=h;
+}
+function wTable(){
+ const T=$('wT');
+ if(!R.parts.length){T.innerHTML='';$('wNote').textContent='沒有廢棄物資料。';return}
+ let h='<tr class="text-left text-stone-500"><th class="py-1 pr-3">部位</th><th class="pr-3">重量（kg）</th><th class="pr-3">處理方式</th><th class="pr-3">係數</th><th class="pr-3">碳排（kg CO2e）</th><th>資源化</th></tr>';
+ R.parts.forEach(p=>{h+=`<tr class="border-t border-stone-100"><td class="py-1.5 pr-3">${esc(p.zh)}</td><td class="pr-3">${fmt(p.w,1)}</td><td class="pr-3">${esc(p.name)}</td><td class="pr-3">${p.f}</td><td class="pr-3">${fmt(p.w*p.f,1)}</td><td>${p.rec?'是':'否'}</td></tr>`});
+ T.innerHTML=h;
+ $('wNote').textContent=`資源化率 ${fmt(R.rec*100,0)}%，已納入 ESG 評級。`+(R.est?`你沒有填寫廢棄物重量，已依出貨顆數與每顆預設重量估算，並視為直接丟棄一般垃圾（係數 ${DISCARD}）。`:'')+(!R.est&&R.parts.some(p=>p.m==='none')?`未填寫或選「無／未產生」的部位，以直接丟棄一般垃圾計算（係數 ${DISCARD}）。`:'');
+}
+
+/* ---------- 事件 ---------- */
+buildLoc('o','產地');buildLoc('t','目的地');cascade('o');cascade('t');
+$('oC').value='台灣';$('oC').onchange();$('oR').value='高雄市';$('oR').onchange();$('oD').value='大樹區';
+$('tC').value='日本';$('tC').onchange();$('tR').value='東京都';$('tR').onchange();$('tD').value='港區';
+$('uTon').onclick=()=>setUnit('ton');$('uPc').onclick=()=>setUnit('pc');$('qty').oninput=upd;
+$('go').onclick=async()=>{const b=$('go');b.disabled=true;try{await calc()}catch(e){$('err').textContent='計算時發生問題，請檢查輸入後再試一次。'}finally{b.disabled=false}};$('mode').onchange=vehUpd;$('intl').onchange=upd;
+$('save').onclick=()=>{
+ if(!R||R.saved)return;
+ const h=hist();h.push({d:new Date().toISOString().slice(0,10),label:`第 ${h.length+1} 批`,kg:Math.round(R.kg),total:Math.round(R.total),unit:+R.unit.toFixed(4),pl:+(R.plant/R.kg).toFixed(4),tr:+(R.trans/R.kg).toFixed(4),ws:+(R.waste/R.kg).toFixed(4),rec:+R.rec.toFixed(3),g:R.grade});
+ setHist(h);R.saved=true;$('save').textContent='已儲存';$('save').disabled=true;histInfo();
+};
+const modal=$('modal');
+const closeModal=()=>{modal.classList.add('hidden');$('clear').focus()};
+$('clear').onclick=()=>{modal.classList.remove('hidden');$('mNo').focus()};
+$('mNo').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))closeModal()});
+$('mYes').onclick=()=>{setHist([]);histInfo();closeModal();$('err').textContent='';$('busy').textContent='歷史紀錄已清除。'};
+upd();histInfo();
+</script>
+<footer class="bg-forest-700 text-forest-100 text-sm mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap justify-between gap-4">
+    <div><b class="text-gold-500 text-base">果皮變黃金</b><br>鳳梨果皮纖維再生紙製程改良與創新產品開發</div>
+    <div>本頁的碳排係數為概略估算，僅供專題展示與學習參考。</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -218,6 +218,8 @@ td small{display:block;color:var(--muted)}
 
 /* 訂購 */
 #order{background:var(--green-light)}
+.esgcard{background:var(--yellow-light);border:1px solid #F2E3A6;border-radius:var(--radius);padding:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.esgcard > div{flex:1 1 420px;min-width:0}
 .shop{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:28px;align-items:start}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .prod{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
@@ -294,6 +296,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
       <a href="#process" data-go="process">製作過程</a>
       <a href="#results" data-go="results">實驗結果</a>
       <a href="#market" data-go="market">行銷分析</a>
+      <a href="esg.html">碳足跡分析</a>
       <a class="cta" href="#order" data-go="order">訂購</a>
     </nav>
   </div>
@@ -603,6 +606,19 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
       <div class="sheet"><h3>劣勢 Weakness</h3><ul><li>製作時間長</li><li>紙張厚薄不均</li><li>量產技術不足</li><li>耐水性與防霉處理尚待考驗</li></ul></div>
       <div class="sheet"><h3>機會 Opportunities</h3><ul><li>全球減塑與禁塑政策</li><li>全民環保意識抬頭</li><li>環保教育發展迅速</li><li>可結合文創市集、校園活動推廣</li></ul></div>
       <div class="sheet"><h3>威脅 Threat</h3><ul><li>氣候變化使鳳梨纖維品質不穩定</li><li>同市場競爭激烈</li><li>可能受到蟲害等天災影響</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="esg" style="padding-top:0">
+  <div class="wrap">
+    <div class="esgcard">
+      <div>
+        <p class="eyebrow">碳足跡與 ESG 分析</p>
+        <h2>鳳梨從產地到餐桌，排了多少碳？</h2>
+        <p class="lead">輸入出貨數量、產地與目的地、運輸方式，以及鳳梨葉、果皮、果核的處理方式，就能算出碳足跡與 ESG 評級，並看到把果皮做成再生紙能減少多少碳排。</p>
+      </div>
+      <a class="btn" href="esg.html">開始碳足跡分析 →</a>
     </div>
   </div>
 </section>
