@@ -218,8 +218,8 @@ td small{display:block;color:var(--muted)}
 
 /* 訂購 */
 #order{background:var(--green-light)}
-.esgcard{background:var(--yellow-light);border:1px solid #F2E3A6;border-radius:var(--radius);padding:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.esgcard > div{flex:1 1 420px;min-width:0}
+.esgframe{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#FFFDF7}
+#esgFrame{display:block;width:100%;height:1400px;border:0}
 .shop{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:28px;align-items:start}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .prod{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
@@ -296,7 +296,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
       <a href="#process" data-go="process">製作過程</a>
       <a href="#results" data-go="results">實驗結果</a>
       <a href="#market" data-go="market">行銷分析</a>
-      <a href="esg.html">碳足跡分析</a>
+      <a href="#esg" data-go="esg">碳足跡分析</a>
       <a class="cta" href="#order" data-go="order">訂購</a>
     </nav>
   </div>
@@ -612,14 +612,13 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
 
 <section id="esg" style="padding-top:0">
   <div class="wrap">
-    <div class="esgcard">
-      <div>
-        <p class="eyebrow">碳足跡與 ESG 分析</p>
-        <h2>鳳梨從產地到餐桌，排了多少碳？</h2>
-        <p class="lead">輸入出貨數量、產地與目的地、運輸方式，以及鳳梨葉、果皮、果核的處理方式，就能算出碳足跡與 ESG 評級，並看到把果皮做成再生紙能減少多少碳排。</p>
-      </div>
-      <a class="btn" href="esg.html">開始碳足跡分析 →</a>
+    <p class="eyebrow">碳足跡與 ESG 分析</p>
+    <h2>鳳梨從產地到餐桌，排了多少碳？</h2>
+    <p class="lead">輸入出貨數量、產地與目的地、運輸方式，以及鳳梨葉、果皮、果核的處理方式，就能算出碳足跡與 ESG 評級，並看到把果皮做成再生紙能減少多少碳排。</p>
+    <div class="esgframe">
+      <iframe id="esgFrame" src="esg.html?embed=1" title="鳳梨產品碳足跡與 ESG 分析平台" loading="lazy"></iframe>
     </div>
+    <p class="note"><a href="esg.html" target="_blank" rel="noopener">在新分頁開啟完整畫面 ↗</a></p>
   </div>
 </section>
 
@@ -959,6 +958,13 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
 
     go(0);
   })();
+
+  /* 碳足跡分析：依內容自動調整高度 */
+  window.addEventListener('message', function(e){
+    if(e.origin !== location.origin || !e.data || e.data.type !== 'esg-height') return;
+    var f = document.getElementById('esgFrame');
+    if(f) f.style.height = Math.max(600, Math.ceil(e.data.h)) + 'px';
+  });
 
   /* 訂購 */
   var PRODUCTS = [

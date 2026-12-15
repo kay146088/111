@@ -24,6 +24,7 @@ h1,h2,h3,h4{font-family:"LXGW WenKai TC","Noto Serif TC",serif}
 .sitenav nav a.cta{background:#F5C518;color:#1B4D2B;font-weight:700}
 .sitenav nav a.cta:hover{background:#E0A800}
 .sitenav :focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+html.embed .sitenav,html.embed .sitefoot{display:none}
 .card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(31,81,48,.12);padding:1.25rem}
 .lbl{display:block;font-size:.85rem;font-weight:600;color:#1f5130;margin-bottom:.25rem}
 .inp{width:100%;border:1px solid #cfd8cf;border-radius:8px;padding:.5rem .65rem;background:#fff;font-size:.95rem}
@@ -33,6 +34,14 @@ h1,h2,h3,h4{font-family:"LXGW WenKai TC","Noto Serif TC",serif}
 </style>
 </head>
 <body class="text-stone-800">
+<script>
+if(/[?&]embed=1/.test(location.search) && window.parent !== window){
+  document.documentElement.classList.add('embed');
+  var sendH = function(){ parent.postMessage({type:'esg-height', h:document.body.getBoundingClientRect().height + 8}, location.origin); };
+  window.addEventListener('load', sendH);
+  document.addEventListener('DOMContentLoaded', function(){ new ResizeObserver(sendH).observe(document.body); });
+}
+</script>
 <header class="sitenav">
   <div class="in">
     <a class="brand" href="index.html">
@@ -686,7 +695,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.co
 $('mYes').onclick=()=>{setHist([]);histInfo();closeModal();$('err').textContent='';$('busy').textContent='歷史紀錄已清除。'};
 upd();histInfo();
 </script>
-<footer class="bg-forest-700 text-forest-100 text-sm mt-10">
+<footer class="sitefoot bg-forest-700 text-forest-100 text-sm mt-10">
   <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap justify-between gap-4">
     <div><b class="text-gold-500 text-base">果皮變黃金</b><br>鳳梨果皮纖維再生紙製程改良與創新產品開發</div>
     <div>本頁的碳排係數為概略估算，僅供專題展示與學習參考。</div>
