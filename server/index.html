@@ -647,7 +647,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
             <label for="fEmail"><span>Email（訂購確認信會寄到這裡）<span class="req" aria-hidden="true">*</span></span><input id="fEmail" name="email" maxlength="100" type="email" autocomplete="email" placeholder="name@example.com" required></label>
             <label for="fShip">取貨方式
               <select id="fShip" name="ship">
-                <option value="pickup">高雄高商校內面交（免運費）</option>
+                <option value="pickup">校內面交（免運費）</option>
                 <option value="post">郵寄（運費 NT$ 60）</option>
               </select>
             </label>
@@ -1050,7 +1050,7 @@ footer b{color:var(--gold);font-family:var(--font-display);font-size:1.1rem}
     var d = new Date(), pad = function(n){ return String(n).padStart(2,'0'); };
     var no = 'PA' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + String(Math.floor(Math.random()*9000)+1000);
     var rows = [['訂單編號', no], ['訂購人', f.name.value.trim()], ['手機', f.phone.value.trim()], ['Email', f.email.value.trim()],
-      ['取貨方式', f.ship.value === 'post' ? '郵寄：' + f.addr.value.trim() : '高雄高商校內面交'],
+      ['取貨方式', f.ship.value === 'post' ? '郵寄：' + f.addr.value.trim() : '校內面交'],
       ['商品', t.lines.map(function(l){ return l.n + ' × ' + l.q; }).join('、')],
       ['總計', money(t.grand) + (t.ship ? '（含運費 ' + money(t.ship) + '）' : '')]];
     if(f.note.value.trim()) rows.push(['備註', f.note.value.trim()]);
